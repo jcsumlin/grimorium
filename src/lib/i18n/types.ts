@@ -325,6 +325,9 @@ export type Translations = {
     currentEffects: string
     addEffect: string
     noEffects: string
+    playerScript: string
+    scanScript: string
+    invalidScript: string
     close: string
     narrator: string
     unknown: string
