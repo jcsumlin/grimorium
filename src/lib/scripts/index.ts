@@ -41,6 +41,25 @@ const ALL_ROLE_IDS: RoleId[] = [
   'butler',
   'baron',
   'spy',
+  'noble',
+  'oracle',
+  'seamstress',
+  'vigormortis',
+  'fang_gu',
+  'lunatic',
+  'marionette',
+  'cannibal',
+  'grandmother',
+  'balloonist',
+  'dreamer',
+  'town_crier',
+  'farmer',
+  'sweetheart',
+  'harpy',
+  'cerenovus',
+  'ojo',
+  'al_hadikhia',
+  'lord_of_typhon',
 ]
 
 // ============================================================================
@@ -74,6 +93,68 @@ export const SCRIPTS: Record<ScriptId, ScriptDefinition> = {
       'baron',
       'spy',
       'imp',
+    ],
+    enforceDistribution: true,
+  },
+  'madness-brewing': {
+    id: 'madness-brewing',
+    icon: 'flask',
+    roles: [
+      'noble',
+      'librarian',
+      'empath',
+      'fortune_teller',
+      'oracle',
+      'monk',
+      'slayer',
+      'seamstress',
+      'soldier',
+      'ravenkeeper',
+      'cannibal',
+      'mayor',
+      'saint',
+      'recluse',
+      'drunk',
+      'lunatic',
+      'poisoner',
+      'spy',
+      'baron',
+      'marionette',
+      'imp',
+      'vigormortis',
+      'fang_gu',
+    ],
+    enforceDistribution: true,
+  },
+  'christmas-conundrum': {
+    id: 'christmas-conundrum',
+    icon: 'gift',
+    roles: [
+      'noble',
+      'washerwoman',
+      'librarian',
+      'grandmother',
+      'empath',
+      'balloonist',
+      'fortune_teller',
+      'dreamer',
+      'town_crier',
+      'seamstress',
+      'farmer',
+      'ravenkeeper',
+      'virgin',
+      'saint',
+      'sweetheart',
+      'recluse',
+      'drunk',
+      'poisoner',
+      'harpy',
+      'cerenovus',
+      'marionette',
+      'imp',
+      'ojo',
+      'al_hadikhia',
+      'lord_of_typhon',
     ],
     enforceDistribution: true,
   },
@@ -145,8 +226,26 @@ export function applyDistributionModifiers(
 
   for (const modifier of modifiers) {
     if (!modifier) continue
-    for (const [teamId, delta] of Object.entries(modifier)) {
-      result[teamId as TeamId] = Math.max(0, result[teamId as TeamId] + delta)
+    const entries = Object.entries(modifier) as [TeamId, number][]
+    const isTransfer = entries.reduce((sum, [, delta]) => sum + delta, 0) === 0
+
+    // Removals first, clamped at zero. For a zero-sum modifier (a token swap
+    // like Vigormortis' [-1 Outsider]) only add back as many tokens as were
+    // actually removed: "if there are no Outsiders to remove, add no
+    // Townsfolk".
+    let removed = 0
+    for (const [teamId, delta] of entries) {
+      if (delta >= 0) continue
+      const actual = Math.min(result[teamId], -delta)
+      result[teamId] -= actual
+      removed += actual
+    }
+    let budget = isTransfer ? removed : Infinity
+    for (const [teamId, delta] of entries) {
+      if (delta <= 0) continue
+      const actual = Math.min(delta, budget)
+      result[teamId] += actual
+      budget -= actual
     }
   }
 

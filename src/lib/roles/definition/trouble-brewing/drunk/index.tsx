@@ -4,7 +4,8 @@ import {
   SetupActionProps,
   SetupActionResult,
 } from '../../../types'
-import { getAllRoles } from '../../../index'
+import { getAllRoles, getRole } from '../../../index'
+import { getEffect } from '../../../../effects'
 import {
   useI18n,
   registerRoleTranslations,
@@ -45,11 +46,12 @@ export function createDrunkSetupResult(
           data: { actualRole: 'drunk' },
           expiresAt: 'never',
         },
-        // The bullet is the one-use UI marker for the ability the Drunk
-        // believes they have. Malfunction handling makes the shot miss.
-        ...(believedRoleId === 'slayer'
-          ? [{ type: 'slayer_bullet', expiresAt: 'never' as const }]
-          : []),
+        // Effects needed to run the believed ability as a fake one (the
+        // Slayer's bullet, the Cannibal's lunches). Malfunction handling
+        // makes them do nothing real.
+        ...(getRole(believedRoleId)?.initialEffects ?? []).filter(
+          (effect) => getEffect(effect.type)?.keptWhenBelieved,
+        ),
       ],
     },
   }

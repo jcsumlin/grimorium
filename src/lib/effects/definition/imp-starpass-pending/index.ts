@@ -2,7 +2,7 @@ import { EffectDefinition } from '../../types'
 import { IntentHandler, KillIntent } from '../../../pipeline/types'
 import { StarpassSelectUI } from '../../../../components/items/StarpassSelectUI'
 import { getAlivePlayers, hasEffect, isAlive } from '../../../types'
-import { getRole } from '../../../roles'
+import { getRole, getTrueTeam } from '../../../roles'
 import { registerEffectTranslations } from '../../../i18n'
 
 import en from './i18n/en'
@@ -52,11 +52,10 @@ const starpassHandler: IntentHandler = {
   },
   handle: (_intent, effectPlayer, state) => {
     // Find alive minions
-    const aliveMinions = state.players.filter((p) => {
-      if (!isAlive(p)) return false
-      const role = getRole(p.roleId)
-      return role?.team === 'minion'
-    })
+    // Real Minions, including a Marionette who believes they are good
+    const aliveMinions = state.players.filter(
+      (p) => isAlive(p) && getTrueTeam(p) === 'minion',
+    )
 
     // No alive minions — just allow the kill (Imp dies, no starpass)
     if (aliveMinions.length === 0) {
@@ -85,6 +84,13 @@ const starpassHandler: IntentHandler = {
               (effect) => effect.type,
             )
           : []
+        // Identity-masking effects (Marionette, Drunk) end with the old
+        // character.
+        for (const effect of newImpPlayer?.effects ?? []) {
+          if (typeof effect.data?.actualRole === 'string') {
+            roleGrantedEffects.push(effect.type)
+          }
+        }
         if (roleGrantedEffects.length > 0) {
           sourcedEffectRemovals[newImpId] = [
             ...(sourcedEffectRemovals[newImpId] ?? []),

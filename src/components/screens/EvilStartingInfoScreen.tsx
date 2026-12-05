@@ -1,12 +1,23 @@
 import { useMemo, useState } from 'react'
 import type { Game, GameState, PlayerState } from '../../lib/types'
-import { getAllRoles, getRole } from '../../lib/roles'
-import { SCRIPTS } from '../../lib/scripts'
+import {
+  getAllRoles,
+  getRole,
+  getTrueRoleId,
+  getTrueTeam,
+} from '../../lib/roles'
+import { SCRIPTS, receivesEvilStartingInfo } from '../../lib/scripts'
+import { getPlayersRevealedToDemon } from '../../lib/pipeline'
 import { isGoodTeam } from '../../lib/teams'
 import type { NightActionResult } from '../../lib/roles/types'
-import { getRoleDescription, getRoleName, useI18n } from '../../lib/i18n'
+import {
+  getRoleDescription,
+  getRoleName,
+  interpolate,
+  useI18n,
+} from '../../lib/i18n'
 import { Icon } from '../atoms'
-import { RolePickerGrid } from '../inputs'
+import { PlayerPickerList, RolePickerGrid } from '../inputs'
 import { EvilTeamReveal, StepSection } from '../items'
 import {
   HandbackButton,
@@ -44,6 +55,16 @@ export function getDemonBluffCandidates(game: Game, state: GameState) {
   )
 }
 
+/** Bluffs for a player who only believes they are the Demon: any good role. */
+function getAnyGoodScriptRoles(game: Game) {
+  const scriptRoles = new Set(
+    SCRIPTS[game.scriptId as keyof typeof SCRIPTS]?.roles ?? [],
+  )
+  return getAllRoles().filter(
+    (role) => scriptRoles.has(role.id) && isGoodTeam(role.team),
+  )
+}
+
 export function EvilStartingInfoScreen({
   game,
   state,
@@ -52,12 +73,37 @@ export function EvilStartingInfoScreen({
   onComplete,
 }: Props) {
   const { t, language } = useI18n()
-  const [selectedBluffs, setSelectedBluffs] = useState<string[]>([])
-  const [readyToReveal, setReadyToReveal] = useState(kind === 'minion')
+  // A Lunatic is woken as the Demon but gets made-up information.
+  const isBeliever = kind === 'demon' && getTrueTeam(player) !== 'demon'
+  // In 5–6 player games the real Demon only learns hidden players
+  // (Lunatic, Marionette): no Minions, no bluffs.
+  const smallGame = !receivesEvilStartingInfo(state.players.length)
+  const needsBluffs = kind === 'demon' && !smallGame
+  const revealedToDemon =
+    kind === 'demon' && !isBeliever ? getPlayersRevealedToDemon(state) : []
+  const minionCount = state.players.filter(
+    (p) => getTrueTeam(p) === 'minion',
+  ).length
 
-  const goodRolesNotInPlay = useMemo(() => {
-    return getDemonBluffCandidates(game, state)
-  }, [game.scriptId, state.players])
+  const [selectedBluffs, setSelectedBluffs] = useState<string[]>([])
+  const [fakeMinions, setFakeMinions] = useState<string[]>([])
+  const [readyToReveal, setReadyToReveal] = useState(!needsBluffs)
+
+  const bluffOptions = useMemo(() => {
+    return isBeliever
+      ? getAnyGoodScriptRoles(game)
+      : getDemonBluffCandidates(game, state)
+  }, [game.scriptId, state.players, isBeliever])
+
+  const toggleFakeMinion = (playerId: string) => {
+    setFakeMinions((current) =>
+      current.includes(playerId)
+        ? current.filter((id) => id !== playerId)
+        : current.length < minionCount
+          ? [...current, playerId]
+          : current,
+    )
+  }
 
   const finish = () => {
     onComplete({
@@ -75,7 +121,11 @@ export function EvilStartingInfoScreen({
             playerId: player.id,
             roleId: player.roleId,
             kind,
-            ...(kind === 'demon' ? { bluffRoleIds: selectedBluffs } : {}),
+            ...(needsBluffs ? { bluffRoleIds: selectedBluffs } : {}),
+            ...(isBeliever ? { fake: true, shownMinionIds: fakeMinions } : {}),
+            ...(revealedToDemon.length > 0
+              ? { revealedPlayerIds: revealedToDemon.map((p) => p.id) }
+              : {}),
           },
         },
       ],
@@ -91,32 +141,59 @@ export function EvilStartingInfoScreen({
     })
   }
 
-  if (kind === 'demon' && !readyToReveal) {
+  if (!readyToReveal) {
     return (
       <NarratorSetupLayout
         icon='flameKindling'
-        roleName={t.game.demonStartingInfo}
+        roleName={
+          isBeliever ? t.game.fakeDemonInfoTitle : t.game.demonStartingInfo
+        }
         playerName={player.name}
         audience='narrator'
         onShowToPlayer={() => setReadyToReveal(true)}
-        showToPlayerDisabled={selectedBluffs.length !== 3}
+        showToPlayerDisabled={
+          selectedBluffs.length !== 3 ||
+          (isBeliever && fakeMinions.length !== minionCount)
+        }
       >
         <div className='text-center mb-4'>
           <h3 className='text-lg font-semibold text-amber-200'>
-            {t.game.selectDemonBluffs}
+            {isBeliever ? t.game.fakeDemonInfoTitle : t.game.selectDemonBluffs}
           </h3>
           <p className='text-sm text-stone-400 mt-1'>
-            {t.game.selectDemonBluffsDescription}
+            {isBeliever
+              ? interpolate(t.game.fakeDemonInfoDescription, {
+                  player: player.name,
+                })
+              : t.game.selectDemonBluffsDescription}
           </p>
         </div>
 
+        {isBeliever && minionCount > 0 && (
+          <StepSection
+            step={1}
+            label={interpolate(t.game.selectFakeMinions, {
+              count: minionCount,
+            })}
+            count={{ current: fakeMinions.length, max: minionCount }}
+          >
+            <PlayerPickerList
+              players={state.players.filter((p) => p.id !== player.id)}
+              selected={fakeMinions}
+              onSelect={toggleFakeMinion}
+              selectionCount={minionCount}
+              variant='red'
+            />
+          </StepSection>
+        )}
+
         <StepSection
-          step={1}
+          step={isBeliever && minionCount > 0 ? 2 : 1}
           label={t.game.stepSelectBluffs}
           count={{ current: selectedBluffs.length, max: 3 }}
         >
           <RolePickerGrid
-            roles={goodRolesNotInPlay}
+            roles={bluffOptions}
             state={state}
             selected={selectedBluffs}
             onSelect={toggleBluff}
@@ -145,11 +222,60 @@ export function EvilStartingInfoScreen({
             : t.game.demonStartingInfoDescription
         }
       >
-        <div className='mb-6'>
-          <EvilTeamReveal state={state} viewer={player} />
-        </div>
+        {!smallGame && (
+          <div className='mb-6'>
+            <EvilTeamReveal
+              state={state}
+              viewer={player}
+              members={
+                isBeliever
+                  ? state.players
+                      .filter((p) => fakeMinions.includes(p.id))
+                      .map((p) => ({
+                        playerId: p.id,
+                        playerName: p.name,
+                        team: 'minion' as const,
+                      }))
+                  : undefined
+              }
+            />
+          </div>
+        )}
 
-        {kind === 'demon' && (
+        {revealedToDemon.length > 0 && (
+          <div className='mb-6'>
+            <p className='text-sm text-red-300 text-center font-medium mb-3'>
+              {t.game.demonAlsoLearns}
+            </p>
+            <div className='space-y-2'>
+              {revealedToDemon.map((revealed) => {
+                const trueRole = getRole(getTrueRoleId(revealed))
+                return (
+                  <div
+                    key={revealed.id}
+                    className='p-3 rounded-lg flex items-center gap-3 bg-red-900/30 border border-red-700/40'
+                  >
+                    <Icon
+                      name={trueRole?.icon ?? 'drama'}
+                      size='md'
+                      className='text-red-300'
+                    />
+                    <div>
+                      <div className='text-parchment-100 font-medium'>
+                        {revealed.name}
+                      </div>
+                      <div className='text-xs text-red-400/70'>
+                        {getRoleName(getTrueRoleId(revealed), language)}
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {needsBluffs && (
           <div className='mb-6'>
             <p className='text-sm text-indigo-300 text-center font-medium mb-3'>
               {t.game.theseAreYourBluffs}

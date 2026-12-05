@@ -12,7 +12,7 @@ import {
   skipNightAction,
   resolveNomination,
   resolveVote,
-  executeAtEndOfDay,
+  resolveEndOfDayExecution,
   endGame,
   checkWinCondition,
   checkEndOfDayWinConditions,
@@ -32,7 +32,7 @@ import {
 } from '../../lib/game'
 import { isAlive } from '../../lib/types'
 import {
-  resolveIntent,
+  resolveIntents,
   applyPipelineChanges,
   getAvailableDayActions,
 } from '../../lib/pipeline'
@@ -243,10 +243,11 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
     const newGame = applyNightAction(game, result)
     updateGame(newGame)
 
-    if (result.intent) {
-      // Resolve the intent through the pipeline
-      const pipelineResult = resolveIntent(
-        result.intent,
+    const intents = collectIntents(result)
+    if (intents.length > 0) {
+      // Resolve the intent(s) through the pipeline
+      const pipelineResult = resolveIntents(
+        intents,
         getCurrentState(newGame),
         newGame,
       )
@@ -404,9 +405,19 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
         .map((p) => p.id),
     )
 
-    // Execute whoever is on the block (deferred execution)
-    let currentGame = executeAtEndOfDay(game)
+    // Execute whoever is on the block (deferred execution). The pipeline may
+    // need Storyteller input first (e.g., the Cannibal's fake ability).
+    const executionResult = resolveEndOfDayExecution(game)
+    if (!executionResult) {
+      finishEndDay(game, preExecAliveIds)
+    } else {
+      processPipelineResult(executionResult, game, (executedGame) =>
+        finishEndDay(executedGame, preExecAliveIds),
+      )
+    }
+  }
 
+  const finishEndDay = (currentGame: Game, preExecAliveIds: Set<string>) => {
     // Check who is alive after
     const postState = getCurrentState(currentGame)
     const postExecAliveIds = new Set(
@@ -485,8 +496,18 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
       removeEffects: result.removeEffects,
     }
     const directGame = applyPipelineChanges(game, changes)
+    const preActionAliveIds = new Set(
+      state.players.filter(isAlive).map((p) => p.id),
+    )
 
     const finishDayAction = (newGame: Game) => {
+      // Some abilities end the day on the spot (e.g., the Cerenovus
+      // executing a mad player): go straight to the night.
+      if (result.endsDay) {
+        finishEndDay(newGame, preActionAliveIds)
+        return
+      }
+
       const newState = getCurrentState(newGame)
       const winner = checkWinCondition(newState, newGame)
       if (winner) {
@@ -527,9 +548,10 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
       }
     }
 
-    if (result.intent) {
-      const pipelineResult = resolveIntent(
-        result.intent,
+    const intents = collectIntents(result)
+    if (intents.length > 0) {
+      const pipelineResult = resolveIntents(
+        intents,
         getCurrentState(directGame),
         directGame,
       )
@@ -925,6 +947,14 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
       />
     </div>
   )
+}
+
+/** The intents an action result asks the pipeline to resolve, in order. */
+function collectIntents(result: {
+  intent?: import('../../lib/pipeline/types').Intent
+  intents?: import('../../lib/pipeline/types').Intent[]
+}) {
+  return [...(result.intent ? [result.intent] : []), ...(result.intents ?? [])]
 }
 
 function hasSetupActions(game: Game): boolean {

@@ -49,7 +49,7 @@ const es: Translations = {
     step2Title: 'Nueva Partida',
     step2Subtitle: 'Paso 2: Seleccionar roles en juego',
     needAtLeastRoles: 'Se necesitan al menos {count} roles',
-    needAtLeastImp: 'Se necesita al menos 1 Imp',
+    needAtLeastImp: 'Se necesita al menos 1 Demonio',
     needExactlyRoles: 'Elige exactamente {count} personajes',
     matchDistribution: 'Iguala las cantidades de equipo mostradas arriba',
     nextAssignRoles: 'Siguiente: Asignar Roles',
@@ -64,7 +64,7 @@ const es: Translations = {
     randomPool: 'Pool Aleatorio',
     rolesForPlayers: '{roles} roles para {players} jugadores',
     impNotAssignedWarning:
-      '¡El Imp no será asignado! Asegúrate de que al menos un jugador reciba el Imp o deja algunos jugadores en aleatorio.',
+      '¡No se asignará ningún Demonio! Asegúrate de que al menos un jugador reciba un Demonio o deja algunos jugadores en aleatorio.',
     rolesRandomlyAssigned: 'Los roles se asignarán aleatoriamente',
     customizeAssignments: 'Personalizar Asignaciones',
     tapToAssign: 'Toca un jugador para asignar un rol específico',
@@ -211,6 +211,13 @@ const es: Translations = {
     stepChooseMaster: 'Elegir Amo',
     stepViewGrimoire: 'Ver Grimorio',
     stepShowEvilTeam: 'Tu Equipo Malvado',
+    fakeDemonInfoTitle: 'Made-up Demon Information',
+    fakeDemonInfoDescription:
+      '{player} only believes they are the Demon. Choose any players to show as their Minions, and any 3 good characters as bluffs.',
+    selectFakeMinions: 'Select {count} players to show as Minions',
+    demonAlsoLearns: 'You also learn these players:',
+    demonLearnsChoicesTitle: 'Show the Demon',
+    demonLearnsChoices: '{player} ({role}) chose: {targets}',
     noEvilTeammates: 'No hay compañeros malvados en juego',
 
     // Malfunction Config
@@ -362,6 +369,8 @@ const es: Translations = {
 
   scripts: {
     'trouble-brewing': 'Problemas en el Pueblo',
+    'madness-brewing': 'Madness Brewing',
+    'christmas-conundrum': 'A Christmas Conundrum',
     custom: 'Partida Personalizada',
     selectScript: 'Elige un Guión',
     selectScriptSubtitle:

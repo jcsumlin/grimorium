@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react'
 import { PipelineInputProps } from '../../lib/pipeline/types'
 import { isAlive } from '../../lib/types'
 import { useI18n, getRoleTranslations } from '../../lib/i18n'
-import { getRole } from '../../lib/roles'
+import { getTrueTeam } from '../../lib/roles'
 import { PlayerPickerList } from '../inputs'
 import { Button, Icon } from '../atoms'
 
@@ -18,11 +18,7 @@ export function StarpassSelectUI({ state, onComplete }: PipelineInputProps) {
   // Find alive minions
   const aliveMinions = useMemo(
     () =>
-      state.players.filter((p) => {
-        if (!isAlive(p)) return false
-        const role = getRole(p.roleId)
-        return role?.team === 'minion'
-      }),
+      state.players.filter((p) => isAlive(p) && getTrueTeam(p) === 'minion'),
     [state.players],
   )
 

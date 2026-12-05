@@ -15,9 +15,8 @@ import {
 import type { NightStep } from '../../../../../components/layouts'
 import { PlayerPickerList } from '../../../../../components/inputs'
 import { Button, Icon } from '../../../../../components/atoms'
-import { isAlive } from '../../../../types'
 import type { PlayerState } from '../../../../types'
-import { isMalfunctioning } from '../../../../effects'
+import { isMalfunctioning, hasActiveAbility } from '../../../../effects'
 
 import en from './i18n/en'
 import es from './i18n/es'
@@ -74,7 +73,8 @@ const definition: RoleDefinition = {
   firstNightOrder: 10,
   otherNightOrder: 10,
   chaos: 45,
-  shouldWake: (_game, player) => isAlive(player),
+  // A dead Minion may keep their ability (e.g., killed by the Vigormortis).
+  shouldWake: (_game, player) => hasActiveAbility(player),
   nightSteps: [
     {
       id: 'choose_target',

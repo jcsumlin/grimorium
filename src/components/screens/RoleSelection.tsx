@@ -78,7 +78,6 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
   const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const totalRoles = Object.values(roleCounts).reduce((a, b) => a + b, 0)
-  const impCount = roleCounts['imp'] ?? 0
 
   // Auto-generate pools when entering generate mode
   useEffect(() => {
@@ -207,7 +206,7 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
         recommended,
         players.length,
       )
-    : totalRoles >= players.length && impCount >= 1
+    : totalRoles >= players.length && teamCounts.demon >= 1
 
   // ── Render ─────────────────────────────────────────────────────────
 
@@ -300,7 +299,7 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
                 })}
               </div>
             )}
-            {!script.enforceDistribution && impCount < 1 && (
+            {!script.enforceDistribution && teamCounts.demon < 1 && (
               <div className='flex items-center gap-2 text-red-300 text-xs'>
                 <Icon name='alertTriangle' size='sm' />
                 {t.newGame.needAtLeastImp}

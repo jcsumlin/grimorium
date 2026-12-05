@@ -49,7 +49,7 @@ const en: Translations = {
     step2Title: 'New Game',
     step2Subtitle: 'Step 2: Select roles in play',
     needAtLeastRoles: 'Need at least {count} roles',
-    needAtLeastImp: 'Need at least 1 Imp',
+    needAtLeastImp: 'Need at least 1 Demon',
     needExactlyRoles: 'Choose exactly {count} characters',
     matchDistribution: 'Match the team counts shown above',
     nextAssignRoles: 'Next: Assign Roles',
@@ -64,7 +64,7 @@ const en: Translations = {
     randomPool: 'Random Pool',
     rolesForPlayers: '{roles} roles for {players} players',
     impNotAssignedWarning:
-      "The Imp won't be assigned! Make sure at least one player gets the Imp or leave some players random.",
+      "No Demon will be assigned! Make sure at least one player gets a Demon or leave some players random.",
     rolesRandomlyAssigned: 'Roles will be randomly assigned to players',
     customizeAssignments: 'Customize Assignments',
     tapToAssign: 'Tap a player to assign a specific role',
@@ -211,6 +211,13 @@ const en: Translations = {
     stepChooseMaster: 'Choose Master',
     stepViewGrimoire: 'View Grimoire',
     stepShowEvilTeam: 'Your Evil Team',
+    fakeDemonInfoTitle: 'Made-up Demon Information',
+    fakeDemonInfoDescription:
+      '{player} only believes they are the Demon. Choose any players to show as their Minions, and any 3 good characters as bluffs.',
+    selectFakeMinions: 'Select {count} players to show as Minions',
+    demonAlsoLearns: 'You also learn these players:',
+    demonLearnsChoicesTitle: 'Show the Demon',
+    demonLearnsChoices: '{player} ({role}) chose: {targets}',
     noEvilTeammates: 'No evil teammates in play',
 
     // Malfunction Config
@@ -361,6 +368,8 @@ const en: Translations = {
 
   scripts: {
     'trouble-brewing': 'Trouble Brewing',
+    'madness-brewing': 'Madness Brewing',
+    'christmas-conundrum': 'A Christmas Conundrum',
     custom: 'Custom Game',
     selectScript: 'Choose a Script',
     selectScriptSubtitle:

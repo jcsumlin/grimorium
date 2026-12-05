@@ -30,9 +30,24 @@ export function NominationScreen({
   // Dead players may be nominated; only nominators must be alive.
   const nomineeCandidates = state.players
 
+  // Tapping the selected player again deselects it (resets the step).
   const handleSelectNominator = (playerId: string) => {
-    setNominator(playerId)
+    setNominator((current) => (current === playerId ? null : playerId))
   }
+
+  const handleSelectNominee = (playerId: string) => {
+    setNominee((current) => (current === playerId ? null : playerId))
+  }
+
+  // Once a player is chosen, collapse each list to just that player.
+  // Tapping them again deselects and re-expands the list.
+  const nominatorOptions = nominator
+    ? alivePlayers.filter((p) => p.id === nominator)
+    : alivePlayers
+
+  const nomineeOptions = nominee
+    ? nomineeCandidates.filter((p) => p.id === nominee)
+    : nomineeCandidates
 
   const handleNominate = () => {
     if (nominator && nominee) {
@@ -100,7 +115,7 @@ export function NominationScreen({
             {t.game.whoIsNominating}
           </label>
           <PlayerPickerList
-            players={alivePlayers}
+            players={nominatorOptions}
             selected={nominator ? [nominator] : []}
             onSelect={handleSelectNominator}
             selectionCount={1}
@@ -124,9 +139,9 @@ export function NominationScreen({
             {t.game.whoAreTheyNominating}
           </label>
           <PlayerPickerList
-            players={nomineeCandidates}
+            players={nomineeOptions}
             selected={nominee ? [nominee] : []}
-            onSelect={setNominee}
+            onSelect={handleSelectNominee}
             selectionCount={1}
             variant='red'
             annotations={nomineeAnnotations}

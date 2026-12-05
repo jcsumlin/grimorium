@@ -1,5 +1,5 @@
 import { EffectDefinition, EffectId, EffectType } from './types'
-import type { EffectInstance } from '../types'
+import type { EffectInstance, PlayerState } from '../types'
 import type { TeamId } from '../teams'
 import Dead from './definition/dead'
 import UsedDeadVote from './definition/used-dead-vote'
@@ -17,6 +17,18 @@ import Drunk from './definition/drunk'
 import ButlerMaster from './definition/butler-master'
 import ImpStarpassPending from './definition/imp-starpass-pending'
 import { InfoPingCorrect, InfoPingWrong } from './definition/info-ping'
+import AbilitySpent from './definition/ability-spent'
+import Vigormortis from './definition/vigormortis'
+import VigormortisEmpowered from './definition/vigormortis-empowered'
+import VigormortisPoisoned from './definition/vigormortis-poisoned'
+import FangGu from './definition/fang-gu'
+import Lunatic from './definition/lunatic'
+import Marionette from './definition/marionette'
+import Cannibal from './definition/cannibal'
+import CannibalAbility from './definition/cannibal-ability'
+import CannibalPoisoned from './definition/cannibal-poisoned'
+import CannibalLunch from './definition/cannibal-lunch'
+import { isAlive } from '../types'
 
 export const EFFECTS: Record<EffectId, EffectDefinition> = {
   dead: Dead,
@@ -36,6 +48,17 @@ export const EFFECTS: Record<EffectId, EffectDefinition> = {
   imp_starpass_pending: ImpStarpassPending,
   info_ping_correct: InfoPingCorrect,
   info_ping_wrong: InfoPingWrong,
+  ability_spent: AbilitySpent,
+  vigormortis: Vigormortis,
+  vigormortis_empowered: VigormortisEmpowered,
+  vigormortis_poisoned: VigormortisPoisoned,
+  fang_gu: FangGu,
+  lunatic: Lunatic,
+  marionette: Marionette,
+  cannibal: Cannibal,
+  cannibal_ability: CannibalAbility,
+  cannibal_poisoned: CannibalPoisoned,
+  cannibal_lunch: CannibalLunch,
 }
 
 export function getEffect(effectId: string): EffectDefinition | undefined {
@@ -57,6 +80,51 @@ export function isMalfunctioning(player: {
     const def = EFFECTS[e.type as EffectId]
     return def?.poisonsAbility === true
   })
+}
+
+/**
+ * Whether a player still has their character ability. Abilities normally
+ * stop at death, unless an effect with `retainsAbilityWhenDead` says
+ * otherwise (e.g., a Minion killed by the Vigormortis).
+ */
+export function hasActiveAbility(player: PlayerState): boolean {
+  if (isAlive(player)) return true
+  return player.effects.some(
+    (e) => EFFECTS[e.type as EffectId]?.retainsAbilityWhenDead === true,
+  )
+}
+
+/**
+ * The character whose ability this player has borrowed (e.g., the
+ * Cannibal's latest executee), if any. See `grantsAbilityOf`.
+ */
+export function getGrantedRoleId(player: PlayerState): string | undefined {
+  for (const effect of player.effects) {
+    const granted = EFFECTS[effect.type as EffectId]?.grantsAbilityOf?.(effect)
+    if (granted) return granted
+  }
+  return undefined
+}
+
+/** Whether the player has this character's ability: their own or borrowed. */
+export function hasRoleAbility(player: PlayerState, roleId: string): boolean {
+  return player.roleId === roleId || getGrantedRoleId(player) === roleId
+}
+
+/** Sum of `nightOrderOffset` across the player's effects. */
+export function getNightOrderOffset(player: PlayerState): number {
+  return player.effects.reduce(
+    (sum, e) => sum + (EFFECTS[e.type as EffectId]?.nightOrderOffset ?? 0),
+    0,
+  )
+}
+
+/** Whether any of the player's effects has the given boolean flag. */
+export function hasEffectFlag(
+  player: PlayerState,
+  flag: 'revealedToDemon' | 'demonLearnsChoices',
+): boolean {
+  return player.effects.some((e) => EFFECTS[e.type as EffectId]?.[flag])
 }
 
 /**

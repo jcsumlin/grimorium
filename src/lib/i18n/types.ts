@@ -211,6 +211,12 @@ export type Translations = {
     stepChooseMaster: string
     stepViewGrimoire: string
     stepShowEvilTeam: string
+    fakeDemonInfoTitle: string
+    fakeDemonInfoDescription: string
+    selectFakeMinions: string
+    demonAlsoLearns: string
+    demonLearnsChoicesTitle: string
+    demonLearnsChoices: string
     noEvilTeammates: string
 
     // Malfunction Config
@@ -356,6 +362,8 @@ export type Translations = {
   // Scripts
   scripts: {
     'trouble-brewing': string
+    'madness-brewing': string
+    'christmas-conundrum': string
     custom: string
     selectScript: string
     selectScriptSubtitle: string

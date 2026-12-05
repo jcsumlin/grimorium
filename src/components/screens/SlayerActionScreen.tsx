@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { GameState, isAlive } from '../../lib/types'
-import { getRole } from '../../lib/roles'
+import { getTrueTeam } from '../../lib/roles'
 import { isMalfunctioning } from '../../lib/effects'
 import { useI18n } from '../../lib/i18n'
 import { DayActionProps, DayActionResult } from '../../lib/pipeline/types'
@@ -32,7 +32,7 @@ export function resolveSlayerShot(
   const target = state.players.find((player) => player.id === targetId)
   if (!slayer || !target) return null
 
-  const actualDemon = getRole(target.roleId)?.team === 'demon'
+  const actualDemon = getTrueTeam(target) === 'demon'
   const dies =
     !malfunctioned && isAlive(target) && (actualDemon || registersAsDemon)
 
@@ -92,7 +92,7 @@ export function SlayerActionScreen({
     !!target &&
     isAlive(target) &&
     !isMalfunctioning(target) &&
-    getRole(target.roleId)?.team !== 'demon' &&
+    getTrueTeam(target) !== 'demon' &&
     canRegisterAsDemon(target)
 
   const completeShot = (registration: boolean) => {
