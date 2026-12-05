@@ -380,6 +380,7 @@ type SetupActionProps = {
 
 type SetupActionResult = {
     changeRole?: string;             // Change the player's roleId
+    changeRoles?: Record<string, string>; // Change other players' roles (Lord of Typhon swaps)
     addEffects?: Record<string, EffectToAdd[]>;
     removeEffects?: Record<string, string[]>;
 };
@@ -404,6 +405,13 @@ The `SetupActionsScreen` displays a list of pending setup actions. The narrator 
 | Role | Purpose |
 |------|---------|
 | **Drunk** | Narrator chooses which Townsfolk role the Drunk believes they are. Changes `roleId` to that role and applies permanent `drunk` effect. |
+| **Marionette** | Replaces the token with a Townsfolk and makes a good neighbour of the Demon the Marionette. |
+| **Lunatic** | Narrator chooses which Demon the Lunatic believes they are. |
+| **Lord of Typhon** | Swaps characters (and their effects) so the Minions sit in a line around the Lord of Typhon. |
+
+Roles can also declare `optionalDistributionModifier` for setup changes the Storyteller may apply or not (Balloonist: [+0 or +1 Outsider]). `getDistributionOptions()` lists every valid distribution and the role selection screen accepts any of them.
+
+Shared role helpers in `src/lib/roles/index.ts`: `getScriptRoles(scriptId)` (characters for Storyteller pickers) and `getCharacterEffectTypes(player)` (effects to strip when a player becomes another character, e.g. Fang Gu jump, Farmer).
 
 ### Registering a New Role
 
@@ -683,6 +691,12 @@ If no handler prevents an intent, a **default resolver** runs:
 6. **Safe** handler: if new target has safe effect → returns `prevent`; otherwise continues
 7. If not prevented: default resolver adds `dead` effect to target
 
+### Chained and multiple intents
+
+- `StateChanges.followUpIntents` — a handler can queue more intents to resolve after the current one, against the state it produced (e.g., the Grandmother's handler queues a Demon kill on her when her Grandchild is killed, so a Monk can still protect her).
+- `resolveIntents(intents, state, game)` resolves several intents in order and returns one combined `PipelineResult` (Storyteller prompts surface as `needs_input`). `resolveIntent` is a one-intent wrapper around it.
+- `NightActionResult.intents` and `DayActionResult.intents` let one action emit several intents (Ojo, Al-Hadikhia, Harpy madness). `GameScreen` resolves `intent` then `intents`.
+
 ### How to add a new intent type
 
 1. Add the intent type to the `Intent` union in `pipeline/types.ts`
@@ -912,9 +926,13 @@ type DayActionResult = {
 
 `getAvailableDayActions(state, t)` in `pipeline/index.ts` iterates over all players' effects, checks each `DayActionDefinition.condition`, and returns an `AvailableDayAction[]` array. `DayPhase.tsx` renders these as buttons.
 
+`DayActionResult.endsDay: true` ends the day straight after the action (no further nominations, no end-of-day execution), e.g. the Cerenovus executing a mad player.
+
 ### Current Day Actions
 
 - **Slayer Shot** (`slayer_bullet` effect): Allows the Slayer to attempt to kill a player during the day
+- **Harpy madness broken** (`harpy_mad` effect): Storyteller kills the mad player, their target, both or neither
+- **Cerenovus madness broken** (`cerenovus_mad` effect): Storyteller executes the mad player and the day ends
 
 ---
 
