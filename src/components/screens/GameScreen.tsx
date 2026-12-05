@@ -914,7 +914,7 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
       {/* Floating Action Buttons */}
       {showFloatingButtons && (
         <div className='fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 flex flex-col gap-2'>
-          <ScriptQrButton players={game.history[0].stateAfter.players} />
+          <ScriptQrButton scriptId={game.scriptId} />
           <button
             onClick={() => {
               setGrimoireIntent({ view: 'list' })

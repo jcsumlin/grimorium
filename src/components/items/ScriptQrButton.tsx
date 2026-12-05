@@ -3,15 +3,10 @@ import { QrCode } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import { useI18n } from '../../lib/i18n'
 
-export function ScriptQrButton({
-  players,
-}: {
-  players: readonly { roleId: string }[]
-}) {
+export function ScriptQrButton({ scriptId }: { scriptId: string }) {
   const { t } = useI18n()
-  const roles = [...new Set(players.map((player) => player.roleId))].sort()
   const url = new URL(
-    import.meta.env.BASE_URL + 'script/' + roles.join(','),
+    import.meta.env.BASE_URL + 'script/' + encodeURIComponent(scriptId),
     window.location.origin,
   )
 

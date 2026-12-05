@@ -1,17 +1,15 @@
 import { Clock3 } from 'lucide-react'
 import { getRoleDescription, getRoleName, useI18n } from '../../lib/i18n'
 import { getRole } from '../../lib/roles'
-import { SCRIPTS } from '../../lib/scripts'
+import { getAllScripts } from '../../lib/scripts'
 import { getAllTeams } from '../../lib/teams'
 import { Icon, LanguagePicker } from '../atoms'
 import './player-script.css'
 
-export function PlayerScript({ roleList }: { roleList: string }) {
+export function PlayerScript({ scriptId }: { scriptId: string }) {
   const { t, language } = useI18n()
-  const selected = new Set(roleList.split(','))
-  const roles = SCRIPTS.custom.roles
-    .filter((id) => selected.has(id))
-    .map((id) => getRole(id)!)
+  const script = getAllScripts().find((candidate) => candidate.id === scriptId)
+  const roles = script?.roles.map((id) => getRole(id)!) ?? []
   const groups = getAllTeams().map((team) => ({
     ...team,
     name: t.ui.scriptTeams[team.id],
@@ -28,7 +26,7 @@ export function PlayerScript({ roleList }: { roleList: string }) {
           <h1>{t.ui.playerScript}</h1>
           <LanguagePicker variant='floating' />
         </header>
-        {roles.length !== selected.size ? (
+        {!script ? (
           <p>{t.ui.invalidScript}</p>
         ) : (
           <>

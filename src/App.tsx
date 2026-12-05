@@ -147,7 +147,7 @@ function App() {
 
   // ========================================================================
   if (routeType === 'script') {
-    return <PlayerScript roleList={segments.length === 2 ? segments[1] : ''} />
+    return <PlayerScript scriptId={segments.length === 2 ? segments[1] : ''} />
   }
 
   // Route: /roles and /roles/:roleId
