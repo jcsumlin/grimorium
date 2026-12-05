@@ -326,6 +326,13 @@ const en: Translations = {
     currentEffects: 'Current Effects',
     addEffect: 'Add Effect',
     noEffects: 'No effects',
+    scriptTeams: {
+      townsfolk: 'Townsfolk',
+      outsider: 'Outsiders',
+      minion: 'Minions',
+      demon: 'Demons',
+    },
+    emptyScriptTeam: 'No roles from this team are in play.',
     playerScript: 'Player script',
     scanScript: 'Scan to see the roles and their abilities.',
     invalidScript: 'This script link is invalid.',
