@@ -332,7 +332,7 @@ const en: Translations = {
       minion: 'Minions',
       demon: 'Demons',
     },
-    emptyScriptTeam: 'No roles from this team are in play.',
+    emptyScriptTeam: 'This script has no roles from this team.',
     playerScript: 'Player script',
     scanScript: 'Scan to see the roles and their abilities.',
     invalidScript: 'This script link is invalid.',

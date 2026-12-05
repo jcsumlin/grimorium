@@ -332,7 +332,7 @@ const es: Translations = {
       minion: 'Esbirros',
       demon: 'Demonios',
     },
-    emptyScriptTeam: 'No hay roles de este equipo en juego.',
+    emptyScriptTeam: 'Este guion no incluye roles de este equipo.',
     playerScript: 'Guion de la partida',
     scanScript: 'Escanea el código para ver los roles y sus habilidades.',
     invalidScript: 'El enlace al guion no es válido.',
