@@ -1,7 +1,7 @@
 import { RoleDefinition } from '../../../types'
 import { DefaultRoleReveal } from '../../../../../components/items/DefaultRoleReveal'
 import { getAlivePlayers } from '../../../../types'
-import { isMalfunctioning } from '../../../../effects'
+import { isMalfunctioning, hasRoleAbility } from '../../../../effects'
 import { registerRoleTranslations } from '../../../../i18n'
 
 import en from './i18n/en'
@@ -43,7 +43,7 @@ const definition: RoleDefinition = {
         // (A Drunk-as-Mayor has roleId 'mayor' but is malfunctioning,
         // so they shouldn't count for the peaceful victory)
         const hasAliveMayor = alivePlayers.some(
-          (p) => p.roleId === 'mayor' && !isMalfunctioning(p),
+          (p) => hasRoleAbility(p, 'mayor') && !isMalfunctioning(p),
         )
         if (!hasAliveMayor) return null
 

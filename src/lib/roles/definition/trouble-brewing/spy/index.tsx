@@ -16,8 +16,7 @@ import {
 import type { NightStep } from '../../../../../components/layouts'
 import { Button, Icon } from '../../../../../components/atoms'
 import { Grimoire } from '../../../../../components/items/Grimoire'
-import { isAlive } from '../../../../types'
-import { isMalfunctioning } from '../../../../effects'
+import { isMalfunctioning, hasActiveAbility } from '../../../../effects'
 
 import en from './i18n/en'
 import es from './i18n/es'
@@ -33,7 +32,8 @@ const definition: RoleDefinition = {
   firstNightOrder: 90,
   otherNightOrder: 90,
   chaos: 55,
-  shouldWake: (_game, player) => isAlive(player),
+  // A dead Minion may keep their ability (e.g., killed by the Vigormortis).
+  shouldWake: (_game, player) => hasActiveAbility(player),
   initialEffects: [
     {
       type: 'misregister',

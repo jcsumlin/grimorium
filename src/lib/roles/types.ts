@@ -48,6 +48,8 @@ export type NightActionResult = {
   changeRoles?: Record<string, string>
   // Intent to resolve through the pipeline (for action roles like Imp)
   intent?: Intent
+  // Several intents resolved in order, after `intent` (e.g., Al-Hadikhia)
+  intents?: Intent[]
 }
 
 // ============================================================================
@@ -102,6 +104,9 @@ export type SetupActionProps = {
 export type SetupActionResult = {
   // Change this player's roleId to a new role
   changeRole?: string
+  // Change other players' roles (playerId -> new roleId), e.g. the Lord of
+  // Typhon swapping Minions next to them
+  changeRoles?: Record<string, string>
   // Effects to add to players (playerId -> effects to add)
   addEffects?: Record<string, EffectToAdd[]>
   // Effects to remove from players (playerId -> effect types to remove)
@@ -136,6 +141,27 @@ export type RoleId =
   | 'butler'
   | 'baron'
   | 'spy'
+  // Madness Brewing
+  | 'noble'
+  | 'oracle'
+  | 'seamstress'
+  | 'vigormortis'
+  | 'fang_gu'
+  | 'lunatic'
+  | 'marionette'
+  | 'cannibal'
+  // A Christmas Conundrum
+  | 'grandmother'
+  | 'balloonist'
+  | 'dreamer'
+  | 'town_crier'
+  | 'farmer'
+  | 'sweetheart'
+  | 'harpy'
+  | 'cerenovus'
+  | 'ojo'
+  | 'al_hadikhia'
+  | 'lord_of_typhon'
 
 export type RoleDefinition = {
   id: RoleId
@@ -157,6 +183,10 @@ export type RoleDefinition = {
   // Optional distribution modifier for game setup.
   // E.g., Baron: { outsider: +2, townsfolk: -2 }
   distributionModifier?: Partial<Record<TeamId, number>>
+
+  // Optional distribution modifier the Storyteller may apply or not.
+  // E.g., Balloonist: [+0 or +1 Outsider] is { outsider: +1, townsfolk: -1 }
+  optionalDistributionModifier?: Partial<Record<TeamId, number>>
 
   // Optional function to check if this role should wake this night
   // Used for: first night only, skips first night, conditional abilities, etc.

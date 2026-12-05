@@ -6,7 +6,7 @@ import {
   SCRIPTS,
   ScriptId,
   getRecommendedDistribution,
-  applyDistributionModifiers,
+  getDistributionOptions,
 } from '../../lib/scripts'
 import { GeneratedPool, GeneratorPreset } from '../../lib/scripts/types'
 import {
@@ -78,7 +78,6 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
   const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const totalRoles = Object.values(roleCounts).reduce((a, b) => a + b, 0)
-  const impCount = roleCounts['imp'] ?? 0
 
   // Auto-generate pools when entering generate mode
   useEffect(() => {
@@ -92,17 +91,43 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
   // ── Computed ───────────────────────────────────────────────────────
 
   // Recommended distribution, adjusted for selected roles with modifiers
+  // Several distributions can be allowed (optional modifiers, e.g. the
+  // Balloonist's [+0 or +1 Outsider]): use the one the selection matches.
   const recommended = useMemo(() => {
     const base = getRecommendedDistribution(players.length)
     if (!base) return null
-    const modifiers = Object.entries(roleCounts).flatMap(([roleId, count]) => {
+    const modifiersOf = (
+      pick: (
+        role: RoleDefinition,
+      ) => Partial<Record<TeamId, number>> | undefined,
+    ) =>
+      Object.entries(roleCounts).flatMap(([roleId, count]) => {
+        const role = ROLES[roleId as keyof typeof ROLES]
+        return Array(count).fill(role ? pick(role) : undefined) as (
+          | Partial<Record<TeamId, number>>
+          | undefined
+        )[]
+      })
+    const options = getDistributionOptions(
+      base,
+      modifiersOf((role) => role.distributionModifier),
+      modifiersOf((role) => role.optionalDistributionModifier),
+    )
+    const counts: Record<TeamId, number> = {
+      townsfolk: 0,
+      outsider: 0,
+      minion: 0,
+      demon: 0,
+    }
+    for (const [roleId, count] of Object.entries(roleCounts)) {
       const role = ROLES[roleId as keyof typeof ROLES]
-      return Array(count).fill(role?.distributionModifier) as (
-        | Partial<Record<TeamId, number>>
-        | undefined
-      )[]
-    })
-    return applyDistributionModifiers(base, modifiers)
+      if (role) counts[role.team] += count
+    }
+    return (
+      options.find((option) =>
+        TEAM_ORDER.every((teamId) => option[teamId] === counts[teamId]),
+      ) ?? options[0]
+    )
   }, [players.length, roleCounts])
 
   // Roles for this script, grouped by team
@@ -207,7 +232,7 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
         recommended,
         players.length,
       )
-    : totalRoles >= players.length && impCount >= 1
+    : totalRoles >= players.length && teamCounts.demon >= 1
 
   // ── Render ─────────────────────────────────────────────────────────
 
@@ -300,7 +325,7 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
                 })}
               </div>
             )}
-            {!script.enforceDistribution && impCount < 1 && (
+            {!script.enforceDistribution && teamCounts.demon < 1 && (
               <div className='flex items-center gap-2 text-red-300 text-xs'>
                 <Icon name='alertTriangle' size='sm' />
                 {t.newGame.needAtLeastImp}

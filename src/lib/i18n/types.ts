@@ -134,6 +134,10 @@ export type Translations = {
     // Slayer
     slayerAction: string
     slayerActionDescription: string
+    harpyMadnessAction: string
+    harpyMadnessActionDescription: string
+    cerenovusMadnessAction: string
+    cerenovusMadnessActionDescription: string
     selectSlayer: string
     selectTarget: string
     confirmSlayerShot: string
@@ -211,6 +215,12 @@ export type Translations = {
     stepChooseMaster: string
     stepViewGrimoire: string
     stepShowEvilTeam: string
+    fakeDemonInfoTitle: string
+    fakeDemonInfoDescription: string
+    selectFakeMinions: string
+    demonAlsoLearns: string
+    demonLearnsChoicesTitle: string
+    demonLearnsChoices: string
     noEvilTeammates: string
 
     // Malfunction Config
@@ -319,6 +329,11 @@ export type Translations = {
     currentEffects: string
     addEffect: string
     noEffects: string
+    scriptTeams: Record<'townsfolk' | 'outsider' | 'minion' | 'demon', string>
+    emptyScriptTeam: string
+    playerScript: string
+    scanScript: string
+    invalidScript: string
     close: string
     narrator: string
     unknown: string
@@ -356,6 +371,8 @@ export type Translations = {
   // Scripts
   scripts: {
     'trouble-brewing': string
+    'madness-brewing': string
+    'christmas-conundrum': string
     custom: string
     selectScript: string
     selectScriptSubtitle: string

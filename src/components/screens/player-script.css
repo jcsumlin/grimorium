@@ -1,0 +1,145 @@
+.script-page {
+  height: var(--app-height);
+  overflow-y: auto;
+  background: #141b29;
+  color: #f4eee3;
+}
+.script-sheet {
+  max-width: 62rem;
+  margin: auto;
+  padding: 1.5rem clamp(1rem, 5vw, 4rem) 4rem;
+}
+.script-masthead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem 1.75rem;
+}
+.script-masthead h1,
+.script-section h2,
+.script-role dt {
+  font-family: Cinzel, Georgia, serif;
+}
+.script-masthead h1 {
+  flex: 1;
+  font-size: clamp(1.65rem, 5vw, 3.75rem);
+  line-height: 1.1;
+}
+.script-clock {
+  color: #dfc794;
+  width: clamp(2.75rem, 8vw, 5rem);
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #141b29 59%, transparent 61%),
+    repeating-conic-gradient(currentColor 0deg 1.5deg, transparent 2deg 30deg);
+}
+.script-clock svg {
+  width: 58%;
+  height: 58%;
+  stroke-width: 1;
+}
+.script-page [data-team='townsfolk'] {
+  --ink: #9dd4f3;
+  --band: #223b50;
+}
+.script-page [data-team='outsider'] {
+  --ink: #a8dfcb;
+  --band: #213e3d;
+}
+.script-page [data-team='minion'] {
+  --ink: #dcb8ff;
+  --band: #3c2e50;
+}
+.script-page [data-team='demon'] {
+  --ink: #ffae9d;
+  --band: #502f36;
+}
+.script-index {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.script-index a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  background: var(--band);
+  color: var(--ink);
+  border-bottom: 2px solid currentColor;
+}
+.script-index a:hover {
+  text-decoration: underline;
+}
+.script-index a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.script-index b {
+  margin-left: auto;
+}
+.script-section {
+  margin-top: 2rem;
+  scroll-margin-top: 1rem;
+}
+.script-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  font-size: 1.5rem;
+  padding: 0.45rem 1rem;
+  border-left: 4px solid var(--ink);
+  background: linear-gradient(90deg, var(--band), transparent);
+}
+.script-section dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+}
+.script-role {
+  position: relative;
+  padding: 1.1rem 0 1.1rem 3rem;
+  border-bottom: 1px solid #344052;
+}
+.script-role dt {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.script-role dd,
+.script-empty {
+  color: #cbd2df;
+  line-height: 1.6;
+}
+.script-token {
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--band);
+}
+.script-empty {
+  margin: 0.85rem 1rem;
+}
+@media (max-width: 42rem) {
+  .script-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .script-section dl {
+    grid-template-columns: 1fr;
+  }
+  .script-masthead {
+    gap: 0.65rem;
+  }
+}

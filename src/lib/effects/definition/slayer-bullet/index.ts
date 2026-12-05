@@ -23,6 +23,7 @@ const definition: EffectDefinition = {
   id: 'slayer_bullet',
   icon: 'crosshair',
   defaultType: 'buff',
+  keptWhenBelieved: true,
   dayActions: [slayerDayAction],
 }
 

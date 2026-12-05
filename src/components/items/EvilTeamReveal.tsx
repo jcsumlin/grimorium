@@ -1,5 +1,5 @@
 import { GameState, PlayerState } from '../../lib/types'
-import { getRole } from '../../lib/roles'
+import { getRole, getTrueTeam } from '../../lib/roles'
 import { useI18n } from '../../lib/i18n'
 import { Icon } from '../atoms'
 
@@ -12,6 +12,8 @@ type EvilTeamRevealProps = {
   state: GameState
   /** The player viewing this screen (excluded from the list) */
   viewer: PlayerState
+  /** Explicit members to show instead (e.g., made-up info for a Lunatic) */
+  members?: EvilTeamMember[]
 }
 
 export type EvilTeamMember = {
@@ -27,8 +29,12 @@ export function getEvilTeamMembers(
   return state.players
     .filter((player) => player.id !== viewer.id)
     .flatMap((player) => {
-      const team = getRole(player.roleId)?.team
-      return team === 'minion' || team === 'demon'
+      // Only evil players who know they are evil. A Marionette (believes
+      // they are good) is learned separately by the Demon; a Lunatic is
+      // not evil at all.
+      const team = getTrueTeam(player)
+      const knowsTeam = getRole(player.roleId)?.team === team
+      return knowsTeam && (team === 'minion' || team === 'demon')
         ? [{ playerId: player.id, playerName: player.name, team }]
         : []
     })
@@ -46,9 +52,13 @@ export function getEvilTeamMembers(
  * specific characters. The view-model deliberately omits role IDs so the
  * player-facing screen cannot accidentally reveal them.
  */
-export function EvilTeamReveal({ state, viewer }: EvilTeamRevealProps) {
+export function EvilTeamReveal({
+  state,
+  viewer,
+  members,
+}: EvilTeamRevealProps) {
   const { t } = useI18n()
-  const teamMembers = getEvilTeamMembers(state, viewer)
+  const teamMembers = members ?? getEvilTeamMembers(state, viewer)
 
   if (teamMembers.length === 0) {
     return (

@@ -27,8 +27,14 @@ export function RolesLibrary({
 }: Props) {
   const { t, language } = useI18n()
 
-  // Get all roles from the Trouble Brewing script (currently the only one)
-  const scriptRoles = SCRIPTS['trouble-brewing'].roles
+  // Every role from the official scripts (Custom includes all of them)
+  const scriptRoles = [
+    ...new Set([
+      ...SCRIPTS['trouble-brewing'].roles,
+      ...SCRIPTS['madness-brewing'].roles,
+      ...SCRIPTS['christmas-conundrum'].roles,
+    ]),
+  ]
 
   // Group roles by team
   const rolesByTeam = TEAM_ORDER.map((teamId) => {

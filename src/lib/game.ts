@@ -11,7 +11,13 @@ import {
   isAlive,
   removeEffectsFromInactiveSources,
 } from './types'
-import { getRole } from './roles'
+import { getRole, getTrueTeam } from './roles'
+import {
+  hasActiveAbility,
+  getNightOrderOffset,
+  hasEffectFlag,
+  getGrantedRoleId,
+} from './effects'
 import { RoleDefinition, NightActionResult, EffectToAdd } from './roles/types'
 import {
   resolveIntent,
@@ -20,6 +26,7 @@ import {
 } from './pipeline'
 import { ExecuteIntent, PipelineResult } from './pipeline/types'
 import { trackEvent } from './analytics'
+import { receivesEvilStartingInfo } from './scripts'
 
 // ============================================================================
 // GAME CREATION
@@ -166,7 +173,11 @@ export function addHistoryEntry(
     }
   }
 
-  newState = removeEffectsFromInactiveSources(currentState, newState)
+  newState = removeEffectsFromInactiveSources(
+    currentState,
+    newState,
+    hasActiveAbility,
+  )
 
   const historyEntry: HistoryEntry = {
     id: generateId(),
@@ -202,9 +213,13 @@ export function applySetupAction(
   const player = state.players.find((p) => p.id === playerId)
   if (!player) return game
 
-  const changeRoles = result.changeRole
-    ? { [playerId]: result.changeRole }
-    : undefined
+  const changeRoles =
+    result.changeRole || result.changeRoles
+      ? {
+          ...result.changeRoles,
+          ...(result.changeRole ? { [playerId]: result.changeRole } : {}),
+        }
+      : undefined
 
   return addHistoryEntry(
     game,
@@ -224,6 +239,7 @@ export function applySetupAction(
         playerId,
         originalRole: player.roleId,
         newRole: result.changeRole,
+        ...(result.changeRoles ? { changeRoles: result.changeRoles } : {}),
       },
     },
     undefined,
@@ -248,10 +264,17 @@ function getPlayersWithNightRoles(
     []
 
   for (const player of state.players) {
-    const role = getRole(player.roleId)
+    // A borrowed ability (e.g., the Cannibal's) wakes them as that character
+    const role = getRole(getGrantedRoleId(player) ?? player.roleId)
     if (role) {
       const order = getRoleNightOrder(role, state.round)
-      if (order !== null) result.push({ player, role, order })
+      if (order !== null) {
+        result.push({
+          player,
+          role,
+          order: order + getNightOrderOffset(player),
+        })
+      }
     }
   }
 
@@ -816,8 +839,21 @@ export function resolveVote(
  * Returns the game unchanged if nobody is on the block.
  */
 export function executeAtEndOfDay(game: Game): Game {
+  const result = resolveEndOfDayExecution(game)
+  // Callers of this helper cannot show UI; GameScreen uses
+  // resolveEndOfDayExecution directly to support Storyteller input.
+  if (!result || result.type === 'needs_input') return game
+  return applyPipelineChanges(game, result.stateChanges)
+}
+
+/**
+ * Resolve the end-of-day execution through the intent pipeline without
+ * applying it. Returns null if nobody is executed. May return `needs_input`
+ * (e.g., the Cannibal eating an evil player needs a fake ability chosen).
+ */
+export function resolveEndOfDayExecution(game: Game): PipelineResult | null {
   const block = getBlockStatus(game)
-  if (!block) return game
+  if (!block) return null
 
   // Check for a tie-clear that happened after the block was set
   const dayStartIndex = findLastEventIndex(game, 'day_started')
@@ -837,7 +873,7 @@ export function executeAtEndOfDay(game: Game): Game {
         }
       }
       if (!hasBlockAfterClear) {
-        return game // Block was cleared by a tie, no execution
+        return null // Block was cleared by a tie, no execution
       }
     }
   }
@@ -848,14 +884,7 @@ export function executeAtEndOfDay(game: Game): Game {
     cause: 'execution',
   }
 
-  const result = resolveIntent(executeIntent, getCurrentState(game), game)
-
-  // Executions don't require UI input, so result is always resolved or prevented
-  if (result.type === 'needs_input') {
-    return game
-  }
-
-  return applyPipelineChanges(game, result.stateChanges)
+  return resolveIntent(executeIntent, getCurrentState(game), game)
 }
 
 // ============================================================================
@@ -871,10 +900,9 @@ export function checkWinCondition(
   game?: Game,
 ): 'townsfolk' | 'demon' | null {
   const alivePlayers = getAlivePlayers(state)
-  const aliveDemons = alivePlayers.filter((p) => {
-    const role = getRole(p.roleId)
-    return role?.team === 'demon'
-  })
+  // The real character decides: a Lunatic who believes they are the Demon
+  // does not keep evil alive.
+  const aliveDemons = alivePlayers.filter((p) => getTrueTeam(p) === 'demon')
 
   // Good wins if all demons are dead
   if (aliveDemons.length === 0) {
@@ -1027,11 +1055,7 @@ export function getEvilStartingInfoStatus(
   game: Game,
 ): EvilStartingInfoStatus[] {
   const state = getCurrentState(game)
-  if (
-    state.phase !== 'night' ||
-    state.round !== 1 ||
-    state.players.length < 7
-  ) {
+  if (state.phase !== 'night' || state.round !== 1) {
     return []
   }
 
@@ -1054,12 +1078,32 @@ export function getEvilStartingInfoStatus(
     status: completed.has(player.id) ? 'done' : 'pending',
   })
 
+  // Minions who know they are Minions (the Marionette believes they are
+  // good and is not woken). Everyone who believes they are the Demon is
+  // woken as the Demon, including a Lunatic, who gets made-up information.
+  const believedTeam = (player: PlayerState) => getRole(player.roleId)?.team
   const minions = state.players
-    .filter((player) => getRole(player.roleId)?.team === 'minion')
+    .filter(
+      (player) =>
+        believedTeam(player) === 'minion' && getTrueTeam(player) === 'minion',
+    )
     .map((player) => makeStatus(player, 'minion'))
   const demons = state.players
-    .filter((player) => getRole(player.roleId)?.team === 'demon')
+    .filter((player) => believedTeam(player) === 'demon')
     .map((player) => makeStatus(player, 'demon'))
+
+  if (!receivesEvilStartingInfo(state.players.length)) {
+    // Small games skip evil info, but the real Demon must still learn
+    // players hidden from them (Lunatic, Marionette).
+    if (!state.players.some((p) => hasEffectFlag(p, 'revealedToDemon'))) {
+      return []
+    }
+    return demons.filter(
+      (status) =>
+        getTrueTeam(state.players.find((p) => p.id === status.playerId)!) ===
+        'demon',
+    )
+  }
 
   return [...minions, ...demons]
 }

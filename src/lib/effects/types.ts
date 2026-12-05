@@ -28,6 +28,24 @@ export type EffectId =
   | 'imp_starpass_pending'
   | 'info_ping_correct'
   | 'info_ping_wrong'
+  | 'ability_spent'
+  | 'vigormortis'
+  | 'vigormortis_empowered'
+  | 'vigormortis_poisoned'
+  | 'fang_gu'
+  | 'lunatic'
+  | 'marionette'
+  | 'cannibal'
+  | 'cannibal_ability'
+  | 'cannibal_poisoned'
+  | 'cannibal_lunch'
+  | 'grandmother'
+  | 'grandchild'
+  | 'farmer'
+  | 'sweetheart'
+  | 'sweetheart_drunk'
+  | 'harpy_mad'
+  | 'cerenovus_mad'
 
 /**
  * Semantic type of an effect for badge styling.
@@ -59,6 +77,32 @@ export type EffectDefinition = {
   // Whether this effect causes the player's ability to malfunction
   // (e.g., Poisoned, Drunk — info roles give wrong info, passive abilities fail)
   poisonsAbility?: boolean
+
+  // Whether a dead player carrying this effect keeps their ability
+  // (e.g., a Minion killed by the Vigormortis). Read by `hasActiveAbility()`.
+  retainsAbilityWhenDead?: boolean
+
+  // The player has another character's ability while this effect is on
+  // them (e.g., the Cannibal). They wake as that character at night and get
+  // its win conditions. Returns that character's role ID.
+  grantsAbilityOf?: (instance: EffectInstance) => string | undefined
+
+  // Kept by a player who only believes they have this character (e.g., a
+  // Drunk), so the Storyteller can run the fake ability: the Slayer's bullet
+  // to fire, the Cannibal's lunches to fake.
+  keptWhenBelieved?: boolean
+
+  // Shifts the player's night order by this amount (e.g., the Lunatic wakes
+  // just before the real Demon, who shares their slot).
+  nightOrderOffset?: number
+
+  // The real Demon learns who carries this effect on the first night
+  // (e.g., the Lunatic, the Marionette).
+  revealedToDemon?: boolean
+
+  // The real Demon learns the night choices of whoever carries this effect
+  // (e.g., the Lunatic's fake attacks).
+  demonLearnsChoices?: boolean
 
   // Check if a player can vote given this effect (e.g., dead players can vote once)
   // Optionally receives `votes` if the voting context needs it (like Butler)

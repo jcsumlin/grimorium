@@ -39,6 +39,12 @@ export type StateChanges = {
   addEffects?: Record<string, EffectToAdd[]>
   removeEffects?: Record<string, string[]>
   changeRoles?: Record<string, string> // playerId -> new roleId
+  /**
+   * Intents to resolve through the pipeline after this one, against the
+   * state these changes produce (e.g., the Grandmother dying when the Demon
+   * kills her Grandchild). Consumed by `resolveIntent`.
+   */
+  followUpIntents?: Intent[]
 }
 
 // ============================================================================
@@ -62,6 +68,12 @@ export type HandlerResult =
 export type IntentHandler = {
   intentType: Intent['type'] | Intent['type'][]
   priority: number
+  /**
+   * Run even while the effect holder is malfunctioning. For handlers that
+   * decide which ability a player has rather than use one (e.g., a poisoned
+   * Cannibal still gains the next executee's ability).
+   */
+  runsWhileMalfunctioning?: boolean
   appliesTo: (
     intent: Intent,
     effectPlayer: PlayerState,
@@ -111,6 +123,13 @@ export type DayActionResult = {
   addEffects?: Record<string, EffectToAdd[]>
   removeEffects?: Record<string, string[]>
   intent?: Intent
+  /** Several intents, resolved in order (after `intent`, if both are set). */
+  intents?: Intent[]
+  /**
+   * The action ends the day immediately: no further nominations and no
+   * end-of-day execution (e.g., the Cerenovus executing a mad player).
+   */
+  endsDay?: boolean
 }
 
 export type DayActionDefinition = {

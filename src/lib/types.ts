@@ -77,6 +77,8 @@ export type EventType =
   | 'role_changed'
   | 'role_change_revealed'
   | 'setup_action'
+  | 'madness_broken'
+  | 'resurrected'
   | 'game_ended'
 
 export type HistoryEntry = {
@@ -159,6 +161,8 @@ export function getDeadPlayers(state: GameState): PlayerState[] {
 export function removeEffectsFromInactiveSources(
   previousState: GameState,
   nextState: GameState,
+  /** Whether a player keeps their ability despite being dead. */
+  retainsAbility: (player: PlayerState) => boolean = () => false,
 ): GameState {
   const inactiveSourceIds = new Set<string>()
 
@@ -168,7 +172,9 @@ export function removeEffectsFromInactiveSources(
     )
     if (
       nextPlayer &&
-      ((isAlive(previousPlayer) && !isAlive(nextPlayer)) ||
+      ((isAlive(previousPlayer) &&
+        !isAlive(nextPlayer) &&
+        !retainsAbility(nextPlayer)) ||
         previousPlayer.roleId !== nextPlayer.roleId)
     ) {
       inactiveSourceIds.add(previousPlayer.id)

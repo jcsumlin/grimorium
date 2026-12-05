@@ -1,5 +1,5 @@
 import { GameState, hasEffect } from '../../lib/types'
-import { getRole } from '../../lib/roles'
+import { getRole, getTrueRoleId } from '../../lib/roles'
 import { useI18n, getRoleName } from '../../lib/i18n'
 import { Button, Badge, Icon } from '../atoms'
 import { MysticDivider } from '../items'
@@ -85,7 +85,7 @@ export function GameOver({ state, onMainMenu, onShowHistory }: Props) {
             </h2>
             <div className='space-y-2'>
               {state.players.map((player) => {
-                const role = getRole(player.roleId)
+                const role = getRole(getTrueRoleId(player))
                 const isDead = hasEffect(player, 'dead')
 
                 return (

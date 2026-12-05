@@ -49,7 +49,7 @@ const es: Translations = {
     step2Title: 'Nueva Partida',
     step2Subtitle: 'Paso 2: Seleccionar roles en juego',
     needAtLeastRoles: 'Se necesitan al menos {count} roles',
-    needAtLeastImp: 'Se necesita al menos 1 Imp',
+    needAtLeastImp: 'Se necesita al menos 1 Demonio',
     needExactlyRoles: 'Elige exactamente {count} personajes',
     matchDistribution: 'Iguala las cantidades de equipo mostradas arriba',
     nextAssignRoles: 'Siguiente: Asignar Roles',
@@ -64,7 +64,7 @@ const es: Translations = {
     randomPool: 'Pool Aleatorio',
     rolesForPlayers: '{roles} roles para {players} jugadores',
     impNotAssignedWarning:
-      '¡El Imp no será asignado! Asegúrate de que al menos un jugador reciba el Imp o deja algunos jugadores en aleatorio.',
+      '¡No se asignará ningún Demonio! Asegúrate de que al menos un jugador reciba un Demonio o deja algunos jugadores en aleatorio.',
     rolesRandomlyAssigned: 'Los roles se asignarán aleatoriamente',
     customizeAssignments: 'Personalizar Asignaciones',
     tapToAssign: 'Toca un jugador para asignar un rol específico',
@@ -130,6 +130,12 @@ const es: Translations = {
     // Slayer
     slayerAction: 'Disparo del Matador',
     slayerActionDescription: 'Proclama ser el Matador y dispara a un jugador',
+    harpyMadnessAction: 'Harpy madness broken',
+    harpyMadnessActionDescription:
+      'A player broke their Harpy madness: choose who dies',
+    cerenovusMadnessAction: 'Cerenovus madness broken',
+    cerenovusMadnessActionDescription:
+      'A player broke their Cerenovus madness: execute them and end the day',
     selectSlayer: 'Seleccionar Matador',
     selectTarget: 'Seleccionar Objetivo',
     confirmSlayerShot: 'Confirmar Disparo',
@@ -211,6 +217,13 @@ const es: Translations = {
     stepChooseMaster: 'Elegir Amo',
     stepViewGrimoire: 'Ver Grimorio',
     stepShowEvilTeam: 'Tu Equipo Malvado',
+    fakeDemonInfoTitle: 'Made-up Demon Information',
+    fakeDemonInfoDescription:
+      '{player} only believes they are the Demon. Choose any players to show as their Minions, and any 3 good characters as bluffs.',
+    selectFakeMinions: 'Select {count} players to show as Minions',
+    demonAlsoLearns: 'You also learn these players:',
+    demonLearnsChoicesTitle: 'Show the Demon',
+    demonLearnsChoices: '{player} ({role}) chose: {targets}',
     noEvilTeammates: 'No hay compañeros malvados en juego',
 
     // Malfunction Config
@@ -326,6 +339,16 @@ const es: Translations = {
     currentEffects: 'Efectos Actuales',
     addEffect: 'Añadir Efecto',
     noEffects: 'Sin efectos',
+    scriptTeams: {
+      townsfolk: 'Aldeanos',
+      outsider: 'Forasteros',
+      minion: 'Esbirros',
+      demon: 'Demonios',
+    },
+    emptyScriptTeam: 'Este guion no incluye roles de este equipo.',
+    playerScript: 'Guion de la partida',
+    scanScript: 'Escanea el código para ver los roles y sus habilidades.',
+    invalidScript: 'El enlace al guion no es válido.',
     close: 'Cerrar',
     narrator: 'Cuentacuentos',
     unknown: 'Desconocido',
@@ -362,6 +385,8 @@ const es: Translations = {
 
   scripts: {
     'trouble-brewing': 'Problemas en el Pueblo',
+    'madness-brewing': 'Madness Brewing',
+    'christmas-conundrum': 'A Christmas Conundrum',
     custom: 'Partida Personalizada',
     selectScript: 'Elige un Guión',
     selectScriptSubtitle:

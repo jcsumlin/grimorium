@@ -128,7 +128,7 @@ export function NumberReveal({ value, label, teamId }: NumberRevealProps) {
 // ─── VisionReveal ────────────────────────────────────────────────────────────
 
 type VisionRevealProps = {
-  players: [string, string]
+  players: string[]
   verdict: string
   verdictIcon: IconName
   teamId: TeamId

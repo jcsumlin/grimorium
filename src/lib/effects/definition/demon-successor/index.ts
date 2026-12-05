@@ -4,7 +4,7 @@ import {
   KillIntent,
   ExecuteIntent,
 } from '../../../pipeline/types'
-import { getRole } from '../../../roles'
+import { getTrueTeam } from '../../../roles'
 import { hasEffect, getAlivePlayers } from '../../../types'
 import { registerEffectTranslations } from '../../../i18n'
 
@@ -43,8 +43,8 @@ const demonSuccessorHandler: IntentHandler = {
     // The target must be a Demon
     const target = state.players.find((p) => p.id === targetId)
     if (!target) return false
-    const targetRole = getRole(target.roleId)
-    if (targetRole?.team !== 'demon') return false
+    // The real Demon (a Lunatic dying does not trigger this)
+    if (getTrueTeam(target) !== 'demon') return false
 
     // The successor (effect holder) must be alive
     if (hasEffect(effectPlayer, 'dead')) return false

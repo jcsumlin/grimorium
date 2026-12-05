@@ -8,7 +8,7 @@ import {
   registerRoleTranslations,
   useI18n,
 } from '../../../i18n'
-import { getRole } from '../../index'
+import { getTrueTeam } from '../../index'
 import { DefaultRoleReveal } from '../../../../components/items/DefaultRoleReveal'
 import {
   NightActionLayout,
@@ -17,6 +17,7 @@ import {
 import type { NightStep } from '../../../../components/layouts'
 import { PlayerPickerList } from '../../../../components/inputs'
 import { Button, Icon } from '../../../../components/atoms'
+import { DemonLearnsChoicesNotice } from '../../../../components/items/DemonLearnsChoicesNotice'
 
 import en from './i18n/en'
 import es from './i18n/es'
@@ -43,7 +44,7 @@ const definition: RoleDefinition = {
   ],
   RoleReveal: DefaultRoleReveal,
 
-  NightAction: ({ state, player, onComplete }) => {
+  NightAction: ({ game, state, player, onComplete }) => {
     const { t, language } = useI18n()
     const roleT = getRoleTranslations('imp', language)
     const [choosingVictim, setChoosingVictim] = useState(false)
@@ -54,7 +55,7 @@ const definition: RoleDefinition = {
       () =>
         state.players.some(
           (candidate) =>
-            isAlive(candidate) && getRole(candidate.roleId)?.team === 'minion',
+            isAlive(candidate) && getTrueTeam(candidate) === 'minion',
         ),
       [state.players],
     )
@@ -159,6 +160,7 @@ const definition: RoleDefinition = {
         description={t.game.selectVictim}
         audience='player_choice'
       >
+        <DemonLearnsChoicesNotice game={game} demon={player} />
         <div className='mb-6'>
           <PlayerPickerList
             players={state.players}

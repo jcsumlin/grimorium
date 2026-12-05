@@ -13,10 +13,15 @@ import {
   Game,
   HistoryEntry,
   generateId,
-  isAlive,
   removeEffectsFromInactiveSources,
 } from '../types'
-import { getEffect, isMalfunctioning } from '../effects'
+import {
+  getEffect,
+  isMalfunctioning,
+  hasActiveAbility,
+  hasEffectFlag,
+  getGrantedRoleId,
+} from '../effects'
 import { getDefaultResolver } from './resolvers'
 import { EffectToAdd } from '../roles/types'
 
@@ -47,6 +52,10 @@ export function mergeStateChanges(
     changeRoles:
       target.changeRoles || source.changeRoles
         ? { ...target.changeRoles, ...source.changeRoles }
+        : undefined,
+    followUpIntents:
+      target.followUpIntents || source.followUpIntents
+        ? [...(target.followUpIntents ?? []), ...(source.followUpIntents ?? [])]
         : undefined,
   }
 }
@@ -90,19 +99,21 @@ function collectActiveHandlers(
   const result: Array<{ handler: IntentHandler; player: PlayerState }> = []
 
   for (const player of state.players) {
-    // Character abilities normally stop when their owner dies.
-    if (!isAlive(player)) continue
+    // Character abilities normally stop when their owner dies, unless an
+    // effect lets them keep it (e.g., Vigormortis-killed Minions).
+    if (!hasActiveAbility(player)) continue
 
     // Skip handlers from malfunctioning players — their passive abilities
     // don't work (e.g., Poisoned Soldier's Safe doesn't protect,
     // Drunk Virgin's Pure doesn't trigger)
-    if (isMalfunctioning(player)) continue
+    const malfunctioning = isMalfunctioning(player)
 
     for (const effectInstance of player.effects) {
       const effectDef = getEffect(effectInstance.type)
       if (!effectDef?.handlers) continue
 
       for (const handler of effectDef.handlers) {
+        if (malfunctioning && !handler.runsWhileMalfunctioning) continue
         const types = Array.isArray(handler.intentType)
           ? handler.intentType
           : [handler.intentType]
@@ -259,9 +270,111 @@ export function resolveIntent(
   state: GameState,
   game: Game,
 ): PipelineResult {
+  return resolveIntents([intent], state, game)
+}
+
+function resolveSingleIntent(
+  intent: Intent,
+  state: GameState,
+  game: Game,
+): PipelineResult {
   const handlers = collectActiveHandlers(state, intent.type)
   handlers.sort((a, b) => a.handler.priority - b.handler.priority)
   return runPipeline(intent, handlers, state, game, emptyStateChanges(), 0)
+}
+
+/**
+ * Resolve several intents in order (e.g., Al-Hadikhia's three deaths). Each
+ * intent sees the state produced by the ones before it, and any
+ * `followUpIntents` a resolution produces run straight after it. The
+ * combined changes are returned as one result; Storyteller prompts along
+ * the way surface as `needs_input`.
+ */
+export function resolveIntents(
+  intents: Intent[],
+  state: GameState,
+  game: Game,
+): PipelineResult {
+  return resolveIntentQueue(intents, state, game, emptyStateChanges(), false)
+}
+
+function resolveIntentQueue(
+  intents: Intent[],
+  state: GameState,
+  game: Game,
+  accumulated: StateChanges,
+  resolvedAny: boolean,
+): PipelineResult {
+  if (intents.length === 0)
+    return { type: 'resolved', stateChanges: accumulated }
+  const [first, ...rest] = intents
+  return continueIntents(
+    resolveSingleIntent(first, state, game),
+    rest,
+    state,
+    game,
+    accumulated,
+    resolvedAny,
+  )
+}
+
+function continueIntents(
+  result: PipelineResult,
+  remaining: Intent[],
+  state: GameState,
+  game: Game,
+  accumulated: StateChanges,
+  resolvedAny: boolean,
+): PipelineResult {
+  if (result.type === 'needs_input') {
+    return {
+      ...result,
+      resume: (uiResult: unknown) =>
+        continueIntents(
+          result.resume(uiResult),
+          remaining,
+          state,
+          game,
+          accumulated,
+          resolvedAny,
+        ),
+    }
+  }
+
+  const { followUpIntents, ...changes } = result.stateChanges
+  const merged = mergeStateChanges(accumulated, changes)
+  const next = [...(followUpIntents ?? []), ...remaining]
+  if (next.length === 0) {
+    // A lone intent keeps its own outcome (e.g., 'prevented' by the Soldier).
+    return {
+      type: resolvedAny ? 'resolved' : result.type,
+      stateChanges: merged,
+    }
+  }
+  return resolveIntentQueue(
+    next,
+    applyChangesToState(state, changes),
+    game,
+    merged,
+    true,
+  )
+}
+
+/** The state after `changes`, without recording any history. */
+function applyChangesToState(
+  state: GameState,
+  changes: StateChanges,
+): GameState {
+  const updated = { ...state, ...changes.stateUpdates }
+  if (!changes.addEffects && !changes.removeEffects && !changes.changeRoles) {
+    return updated
+  }
+  return applyPlayerChanges(
+    updated,
+    changes.addEffects,
+    changes.removeEffects,
+    changes.changeRoles,
+  )
 }
 
 // ============================================================================
@@ -398,7 +511,7 @@ function applyPlayerChanges(
     }),
   }
 
-  return removeEffectsFromInactiveSources(state, nextState)
+  return removeEffectsFromInactiveSources(state, nextState, hasActiveAbility)
 }
 
 // ============================================================================
@@ -518,13 +631,17 @@ export function checkDynamicWinConditions(
   for (const player of state.players) {
     if (isMalfunctioning(player)) continue
 
-    const role = getRole(player.roleId)
-    if (!role?.winConditions) continue
+    // Their own character, plus any borrowed ability (e.g., Cannibal)
+    const granted = getGrantedRoleId(player)
+    for (const roleId of granted ? [player.roleId, granted] : [player.roleId]) {
+      const role = getRole(roleId)
+      if (!role?.winConditions) continue
 
-    for (const wc of role.winConditions) {
-      if (triggers.includes(wc.trigger)) {
-        const result = wc.check(state, game)
-        if (result) return result
+      for (const wc of role.winConditions) {
+        if (triggers.includes(wc.trigger)) {
+          const result = wc.check(state, game)
+          if (result) return result
+        }
       }
     }
   }
@@ -540,3 +657,52 @@ export {
   applyPerceptionOverrides,
 } from './perception'
 export * from './types'
+
+// ============================================================================
+// DEMON KNOWLEDGE
+// ============================================================================
+
+/**
+ * Players the real Demon learns about on the first night, e.g. the Lunatic
+ * and the Marionette (effects with `revealedToDemon`).
+ */
+export function getPlayersRevealedToDemon(state: GameState): PlayerState[] {
+  return state.players.filter((player) =>
+    hasEffectFlag(player, 'revealedToDemon'),
+  )
+}
+
+export type RevealedChoice = { playerId: string; targetIds: string[] }
+
+/**
+ * Tonight's choices by players whose choices the real Demon learns, e.g.
+ * the Lunatic's fake attacks (effects with `demonLearnsChoices`). Reads the
+ * `targetId` / `targetIds` of their night_action entries.
+ */
+export function getChoicesRevealedToDemon(game: Game): RevealedChoice[] {
+  const state = game.history.at(-1)?.stateAfter
+  if (!state || state.phase !== 'night') return []
+
+  let nightStart = -1
+  for (let i = game.history.length - 1; i >= 0; i--) {
+    if (game.history[i].type === 'night_started') {
+      nightStart = i
+      break
+    }
+  }
+
+  const result: RevealedChoice[] = []
+  for (const entry of game.history.slice(nightStart + 1)) {
+    if (entry.type !== 'night_action') continue
+    const player = state.players.find((p) => p.id === entry.data.playerId)
+    if (!player || !hasEffectFlag(player, 'demonLearnsChoices')) continue
+    const targetIds = [
+      ...(typeof entry.data.targetId === 'string' ? [entry.data.targetId] : []),
+      ...(Array.isArray(entry.data.targetIds)
+        ? (entry.data.targetIds as string[])
+        : []),
+    ]
+    if (targetIds.length > 0) result.push({ playerId: player.id, targetIds })
+  }
+  return result
+}

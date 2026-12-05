@@ -1,3 +1,4 @@
+import { PlayerScript } from './components/screens/PlayerScript'
 import { useEffect, useMemo, useState } from 'react'
 import { createGame, PlayerSetup } from './lib/game'
 import { saveGame, setCurrentGameId, getGame } from './lib/storage'
@@ -145,6 +146,10 @@ function App() {
   }
 
   // ========================================================================
+  if (routeType === 'script') {
+    return <PlayerScript scriptId={segments.length === 2 ? segments[1] : ''} />
+  }
+
   // Route: /roles and /roles/:roleId
   // ========================================================================
 
