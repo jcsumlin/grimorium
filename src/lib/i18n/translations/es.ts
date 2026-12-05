@@ -130,6 +130,12 @@ const es: Translations = {
     // Slayer
     slayerAction: 'Disparo del Matador',
     slayerActionDescription: 'Proclama ser el Matador y dispara a un jugador',
+    harpyMadnessAction: 'Harpy madness broken',
+    harpyMadnessActionDescription:
+      'A player broke their Harpy madness: choose who dies',
+    cerenovusMadnessAction: 'Cerenovus madness broken',
+    cerenovusMadnessActionDescription:
+      'A player broke their Cerenovus madness: execute them and end the day',
     selectSlayer: 'Seleccionar Matador',
     selectTarget: 'Seleccionar Objetivo',
     confirmSlayerShot: 'Confirmar Disparo',

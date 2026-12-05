@@ -131,6 +131,12 @@ const en: Translations = {
     // Slayer
     slayerAction: 'Slayer Shot',
     slayerActionDescription: 'Claim to be the Slayer and shoot a player',
+    harpyMadnessAction: 'Harpy madness broken',
+    harpyMadnessActionDescription:
+      'A player broke their Harpy madness: choose who dies',
+    cerenovusMadnessAction: 'Cerenovus madness broken',
+    cerenovusMadnessActionDescription:
+      'A player broke their Cerenovus madness: execute them and end the day',
     selectSlayer: 'Select Slayer',
     selectTarget: 'Select Target',
     confirmSlayerShot: 'Confirm Shot',

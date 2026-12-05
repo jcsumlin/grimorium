@@ -72,7 +72,9 @@ const PLAYER_PARAM_KEYS = [
   'player',
   'player1',
   'player2',
+  'player3',
   'target',
+  'demon',
   'nominator',
   'nominee',
   'slayer',
@@ -80,7 +82,7 @@ const PLAYER_PARAM_KEYS = [
   'redHerring',
 ]
 // Param keys that represent role IDs
-const ROLE_PARAM_KEYS = ['role']
+const ROLE_PARAM_KEYS = ['role', 'role2']
 // Param keys that represent effect IDs
 const EFFECT_PARAM_KEYS = ['effect']
 

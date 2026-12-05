@@ -5,7 +5,7 @@
   "description": "A companion app for Blood on the Clocktower that handles the clockwork so you can focus on the story.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host",
     "build": "tsc && vite build && cp dist/index.html dist/404.html",
     "preview": "vite preview",
     "tc": "tsc --noEmit",

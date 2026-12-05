@@ -77,6 +77,8 @@ export type EventType =
   | 'role_changed'
   | 'role_change_revealed'
   | 'setup_action'
+  | 'madness_broken'
+  | 'resurrected'
   | 'game_ended'
 
 export type HistoryEntry = {

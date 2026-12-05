@@ -134,6 +134,10 @@ export type Translations = {
     // Slayer
     slayerAction: string
     slayerActionDescription: string
+    harpyMadnessAction: string
+    harpyMadnessActionDescription: string
+    cerenovusMadnessAction: string
+    cerenovusMadnessActionDescription: string
     selectSlayer: string
     selectTarget: string
     confirmSlayerShot: string

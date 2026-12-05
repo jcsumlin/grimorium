@@ -28,6 +28,13 @@ import Cannibal from './definition/cannibal'
 import CannibalAbility from './definition/cannibal-ability'
 import CannibalPoisoned from './definition/cannibal-poisoned'
 import CannibalLunch from './definition/cannibal-lunch'
+import Grandmother from './definition/grandmother'
+import Grandchild from './definition/grandchild'
+import Farmer from './definition/farmer'
+import Sweetheart from './definition/sweetheart'
+import SweetheartDrunk from './definition/sweetheart-drunk'
+import HarpyMad from './definition/harpy-mad'
+import CerenovusMad from './definition/cerenovus-mad'
 import { isAlive } from '../types'
 
 export const EFFECTS: Record<EffectId, EffectDefinition> = {
@@ -59,6 +66,13 @@ export const EFFECTS: Record<EffectId, EffectDefinition> = {
   cannibal_ability: CannibalAbility,
   cannibal_poisoned: CannibalPoisoned,
   cannibal_lunch: CannibalLunch,
+  grandmother: Grandmother,
+  grandchild: Grandchild,
+  farmer: Farmer,
+  sweetheart: Sweetheart,
+  sweetheart_drunk: SweetheartDrunk,
+  harpy_mad: HarpyMad,
+  cerenovus_mad: CerenovusMad,
 }
 
 export function getEffect(effectId: string): EffectDefinition | undefined {
