@@ -20,7 +20,8 @@ const en = {
   chooseGrandchild: 'Choose a good player to be the Grandchild',
 
   history: {
-    learnedGrandchild: '{player} learned that {target} is their Grandchild, the {role}',
+    learnedGrandchild:
+      '{player} learned that {target} is their Grandchild, the {role}',
     grandchildKilled:
       "The Demon killed {target}, {player}'s Grandchild: the Grandmother dies too",
   },

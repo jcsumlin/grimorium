@@ -184,6 +184,10 @@ export type RoleDefinition = {
   // E.g., Baron: { outsider: +2, townsfolk: -2 }
   distributionModifier?: Partial<Record<TeamId, number>>
 
+  // Optional distribution modifier the Storyteller may apply or not.
+  // E.g., Balloonist: [+0 or +1 Outsider] is { outsider: +1, townsfolk: -1 }
+  optionalDistributionModifier?: Partial<Record<TeamId, number>>
+
   // Optional function to check if this role should wake this night
   // Used for: first night only, skips first night, conditional abilities, etc.
   // If not provided, the role always wakes when it's their turn

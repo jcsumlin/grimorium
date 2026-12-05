@@ -6,11 +6,7 @@ import {
 } from '../../../pipeline/types'
 import type { GameState, PlayerState } from '../../../types'
 import { isAlive } from '../../../types'
-import {
-  getCharacterEffectTypes,
-  getRole,
-  getTrueTeam,
-} from '../../../roles'
+import { getCharacterEffectTypes, getRole, getTrueTeam } from '../../../roles'
 import { isGoodTeam } from '../../../teams'
 import { registerEffectTranslations } from '../../../i18n'
 import { createPipelinePlayerPicker } from '../../../../components/items/PipelinePlayerPicker'

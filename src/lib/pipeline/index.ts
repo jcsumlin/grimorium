@@ -55,10 +55,7 @@ export function mergeStateChanges(
         : undefined,
     followUpIntents:
       target.followUpIntents || source.followUpIntents
-        ? [
-            ...(target.followUpIntents ?? []),
-            ...(source.followUpIntents ?? []),
-          ]
+        ? [...(target.followUpIntents ?? []), ...(source.followUpIntents ?? [])]
         : undefined,
   }
 }
@@ -308,7 +305,8 @@ function resolveIntentQueue(
   accumulated: StateChanges,
   resolvedAny: boolean,
 ): PipelineResult {
-  if (intents.length === 0) return { type: 'resolved', stateChanges: accumulated }
+  if (intents.length === 0)
+    return { type: 'resolved', stateChanges: accumulated }
   const [first, ...rest] = intents
   return continueIntents(
     resolveSingleIntent(first, state, game),
@@ -363,7 +361,10 @@ function continueIntents(
 }
 
 /** The state after `changes`, without recording any history. */
-function applyChangesToState(state: GameState, changes: StateChanges): GameState {
+function applyChangesToState(
+  state: GameState,
+  changes: StateChanges,
+): GameState {
   const updated = { ...state, ...changes.stateUpdates }
   if (!changes.addEffects && !changes.removeEffects && !changes.changeRoles) {
     return updated

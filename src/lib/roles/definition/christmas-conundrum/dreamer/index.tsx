@@ -243,7 +243,9 @@ const definition: RoleDefinition = {
             <PlayerPickerList
               players={state.players.filter((p) => p.id !== player.id)}
               selected={targetId ? [targetId] : []}
-              onSelect={(id) => setTargetId((prev) => (prev === id ? null : id))}
+              onSelect={(id) =>
+                setTargetId((prev) => (prev === id ? null : id))
+              }
               selectionCount={1}
               variant='blue'
             />

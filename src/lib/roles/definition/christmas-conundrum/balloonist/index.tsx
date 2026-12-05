@@ -122,6 +122,7 @@ const definition: RoleDefinition = {
   firstNightOrder: 66,
   otherNightOrder: 63,
   chaos: 20,
+  optionalDistributionModifier: { outsider: 1, townsfolk: -1 },
   shouldWake: (_game, player) => isAlive(player),
 
   nightSteps: [

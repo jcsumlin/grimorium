@@ -16,8 +16,7 @@ const en = {
   ],
 
   info: "Balloonist's Information",
-  choosePlayer:
-    'Choose a player of a different character type than last night',
+  choosePlayer: 'Choose a player of a different character type than last night',
   lastShown: 'Last night they learned {player} ({type})',
   differentType: 'A different character type than last night',
 

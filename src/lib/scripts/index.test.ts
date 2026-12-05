@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { SCRIPTS, applyDistributionModifiers } from '.'
+import { SCRIPTS, applyDistributionModifiers, getDistributionOptions } from '.'
 import { getRole } from '../roles'
 
 describe('applyDistributionModifiers', () => {
@@ -33,5 +33,45 @@ describe('Madness Brewing', () => {
     for (const roleId of SCRIPTS['madness-brewing'].roles) {
       expect(getRole(roleId), roleId).toBeDefined()
     }
+  })
+})
+
+describe('A Christmas Conundrum', () => {
+  it('has every role registered', () => {
+    for (const roleId of SCRIPTS['christmas-conundrum'].roles) {
+      expect(getRole(roleId), roleId).toBeDefined()
+    }
+  })
+
+  it('adds a Minion for the Lord of Typhon', () => {
+    const base = { townsfolk: 5, outsider: 1, minion: 1, demon: 1 }
+    expect(
+      applyDistributionModifiers(base, [
+        getRole('lord_of_typhon')!.distributionModifier,
+      ]),
+    ).toEqual({ townsfolk: 4, outsider: 1, minion: 2, demon: 1 })
+  })
+})
+
+describe('getDistributionOptions', () => {
+  it("allows the Balloonist's optional extra Outsider", () => {
+    const base = { townsfolk: 5, outsider: 0, minion: 1, demon: 1 }
+    expect(
+      getDistributionOptions(base, [], [{ outsider: 1, townsfolk: -1 }]),
+    ).toEqual([base, { townsfolk: 4, outsider: 1, minion: 1, demon: 1 }])
+  })
+
+  it('applies required modifiers to every option', () => {
+    const base = { townsfolk: 5, outsider: 0, minion: 1, demon: 1 }
+    expect(
+      getDistributionOptions(
+        base,
+        [{ minion: 1, townsfolk: -1 }],
+        [{ outsider: 1, townsfolk: -1 }],
+      ),
+    ).toEqual([
+      { townsfolk: 4, outsider: 0, minion: 2, demon: 1 },
+      { townsfolk: 3, outsider: 1, minion: 2, demon: 1 },
+    ])
   })
 })

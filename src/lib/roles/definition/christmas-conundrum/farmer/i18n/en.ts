@@ -7,7 +7,10 @@ const en = {
       type: 'ON_DEATH',
       text: 'If you die at night, the Storyteller makes an alive good player a Farmer.',
     },
-    { type: 'CAVEAT', text: 'Dying during the day does not create a new Farmer.' },
+    {
+      type: 'CAVEAT',
+      text: 'Dying during the day does not create a new Farmer.',
+    },
     { type: 'WIN', text: 'Execute the Demon to win.' },
   ],
 

@@ -251,3 +251,28 @@ export function applyDistributionModifiers(
 
   return result
 }
+
+/**
+ * Every distribution allowed by the selected roles: the required
+ * modifiers, each optional one (e.g., the Balloonist's "+0 or +1 Outsider")
+ * applied or not. The first entry has no optional modifier applied.
+ */
+export function getDistributionOptions(
+  base: RoleDistribution,
+  modifiers: (Partial<Record<TeamId, number>> | undefined)[],
+  optionalModifiers: (Partial<Record<TeamId, number>> | undefined)[] = [],
+): RoleDistribution[] {
+  let options = [applyDistributionModifiers(base, modifiers)]
+  for (const optional of optionalModifiers) {
+    if (!optional) continue
+    const extended = options.map((option) =>
+      applyDistributionModifiers(option, [optional]),
+    )
+    options = [...options, ...extended].filter(
+      (option, index, all) =>
+        all.findIndex((o) => JSON.stringify(o) === JSON.stringify(option)) ===
+        index,
+    )
+  }
+  return options
+}

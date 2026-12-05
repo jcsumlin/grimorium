@@ -2,11 +2,7 @@ import { EffectDefinition } from '../../types'
 import { IntentHandler, KillIntent } from '../../../pipeline/types'
 import type { Game } from '../../../types'
 import { isAlive } from '../../../types'
-import {
-  getCharacterEffectTypes,
-  getRole,
-  getTrueTeam,
-} from '../../../roles'
+import { getCharacterEffectTypes, getRole, getTrueTeam } from '../../../roles'
 import { registerEffectTranslations } from '../../../i18n'
 
 import en from './i18n/en'

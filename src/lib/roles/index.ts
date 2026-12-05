@@ -32,6 +32,18 @@ import FangGu from './definition/madness-brewing/fang-gu'
 import Lunatic from './definition/madness-brewing/lunatic'
 import Marionette from './definition/madness-brewing/marionette'
 import Cannibal from './definition/madness-brewing/cannibal'
+// A Christmas Conundrum
+import Grandmother from './definition/christmas-conundrum/grandmother'
+import Balloonist from './definition/christmas-conundrum/balloonist'
+import Dreamer from './definition/christmas-conundrum/dreamer'
+import TownCrier from './definition/christmas-conundrum/town-crier'
+import Farmer from './definition/christmas-conundrum/farmer'
+import Sweetheart from './definition/christmas-conundrum/sweetheart'
+import Harpy from './definition/christmas-conundrum/harpy'
+import Cerenovus from './definition/christmas-conundrum/cerenovus'
+import Ojo from './definition/christmas-conundrum/ojo'
+import AlHadikhia from './definition/christmas-conundrum/al-hadikhia'
+import LordOfTyphon from './definition/christmas-conundrum/lord-of-typhon'
 import type { PlayerState } from '../types'
 import type { TeamId } from '../teams'
 
@@ -67,6 +79,17 @@ export const ROLES: Record<RoleId, RoleDefinition> = {
   lunatic: Lunatic,
   marionette: Marionette,
   cannibal: Cannibal,
+  grandmother: Grandmother,
+  balloonist: Balloonist,
+  dreamer: Dreamer,
+  town_crier: TownCrier,
+  farmer: Farmer,
+  sweetheart: Sweetheart,
+  harpy: Harpy,
+  cerenovus: Cerenovus,
+  ojo: Ojo,
+  al_hadikhia: AlHadikhia,
+  lord_of_typhon: LordOfTyphon,
 }
 
 // Re-export scripts module for backward compatibility
