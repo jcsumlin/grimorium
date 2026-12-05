@@ -339,6 +339,13 @@ const es: Translations = {
     currentEffects: 'Efectos Actuales',
     addEffect: 'Añadir Efecto',
     noEffects: 'Sin efectos',
+    scriptTeams: {
+      townsfolk: 'Aldeanos',
+      outsider: 'Forasteros',
+      minion: 'Esbirros',
+      demon: 'Demonios',
+    },
+    emptyScriptTeam: 'No hay roles de este equipo en juego.',
     playerScript: 'Guion de la partida',
     scanScript: 'Escanea el código para ver los roles y sus habilidades.',
     invalidScript: 'El enlace al guion no es válido.',

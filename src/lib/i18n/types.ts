@@ -329,6 +329,8 @@ export type Translations = {
     currentEffects: string
     addEffect: string
     noEffects: string
+    scriptTeams: Record<'townsfolk' | 'outsider' | 'minion' | 'demon', string>
+    emptyScriptTeam: string
     playerScript: string
     scanScript: string
     invalidScript: string
