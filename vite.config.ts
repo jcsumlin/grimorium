@@ -2,12 +2,16 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Base path the app is served from. GitHub Pages project sites live under
+// /<repo>/, so the deploy workflow sets BASE_PATH; local dev uses '/'.
+const base = process.env.BASE_PATH || '/'
+
 // https://vite.dev/config/
 export default defineConfig({
   test: {
     include: ['src/**/*.test.{ts,tsx}'],
   },
-  base: '/',
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -20,8 +24,8 @@ export default defineConfig({
         theme_color: '#0D0D0D',
         background_color: '#0D0D0D',
         display: 'standalone',
-        scope: '/',
-        start_url: '/',
+        scope: base,
+        start_url: base,
         icons: [
           {
             src: 'pwa-192x192.png',
