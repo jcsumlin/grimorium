@@ -398,6 +398,11 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
     setScreen({ type: 'day' })
   }
 
+  const handleDeclareWinner = (winner: 'townsfolk' | 'demon') => {
+    updateGame(endGame(game, winner, { declaredByStoryteller: true }))
+    setScreen({ type: 'game_over' })
+  }
+
   const handleEndDay = () => {
     // Check who is alive before execution
     const preExecAliveIds = new Set(
@@ -710,6 +715,7 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
             onOpenNightFollowUp={handleOpenNightFollowUp}
             onStartDay={handleStartDay}
             onMainMenu={onMainMenu}
+            onDeclareWinner={handleDeclareWinner}
             onShowRoleCard={handleShowRoleCard}
             onEditEffects={handleOpenEditEffects}
             onOpenGrimoirePlayer={(player) => {
@@ -804,6 +810,7 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
             onDayAction={handleOpenDayAction}
             onEndDay={handleEndDay}
             onMainMenu={onMainMenu}
+            onDeclareWinner={handleDeclareWinner}
             onShowRoleCard={handleShowRoleCard}
             onEditEffects={handleOpenEditEffects}
             onOpenGrimoirePlayer={(player) => {

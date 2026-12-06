@@ -122,6 +122,31 @@ export type Translations = {
     noOneOnBlock: string
     endDayExecute: string
     endDayNoExecution: string
+
+    // Endgame tracker
+    endgameTracker: string
+    endgameAliveSummary: string
+    endgameAliveSummaryOne: string
+    endgameAlertEvilMajorityNoGhosts: string
+    endgameAliveGood: string
+    endgameAliveEvil: string
+    endgameVotesToExecute: string
+    endgameGoodVotes: string
+    endgameEvilVotes: string
+    endgameVotesBreakdown: string
+    endgameRulesReminder: string
+    endgameAlertAllEvil: string
+    endgameAlertGoodCannotReachThreshold: string
+    endgameAlertEvilMajority: string
+    endgameAlertFinalDay: string
+    endgameAlertFinalDayRisky: string
+    endgameAlertFinalNight: string
+    endgameAlertFinalDayTomorrow: string
+    declareWinner: string
+    declareWinnerTitle: string
+    declareWinnerDescription: string
+    declareGoodWins: string
+    declareEvilWins: string
     confirmVotes: string
     cancelNomination: string
     nominee: string
