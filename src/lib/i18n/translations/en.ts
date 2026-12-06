@@ -119,6 +119,54 @@ const en: Translations = {
     noOneOnBlock: 'No one on the block',
     endDayExecute: 'End Day \u2014 Execute {player}',
     endDayNoExecution: 'End Day \u2014 No Execution',
+
+    // Endgame tracker
+    endgameTracker:
+      'Endgame',
+    endgameAliveSummary:
+      '{alive} alive · {deaths} more deaths until evil wins',
+    endgameAliveSummaryOne:
+      '{alive} alive · 1 more death until evil wins',
+    endgameAlertEvilMajorityNoGhosts:
+      'Evil holds {evil} of {alive} living players, and good has no ghost votes left.',
+    endgameAliveGood:
+      'Good alive',
+    endgameAliveEvil:
+      'Evil alive',
+    endgameVotesToExecute:
+      'Votes to execute',
+    endgameGoodVotes:
+      'Good votes',
+    endgameEvilVotes:
+      'Evil votes',
+    endgameVotesBreakdown:
+      '{alive} alive + {ghost} ghost',
+    endgameRulesReminder:
+      'Evil wins only when 2 players are alive. Outnumbering good is not a win: dead players keep one ghost vote each.',
+    endgameAlertAllEvil:
+      'Every living player is evil. Good can no longer nominate the Demon, so you can declare that evil wins.',
+    endgameAlertGoodCannotReachThreshold:
+      'Good has only {votes} votes (living + ghost) but {threshold} are needed to execute. Good cannot execute anyone without evil votes.',
+    endgameAlertEvilMajority:
+      'Evil holds {evil} of {alive} living players. This is not a win on its own: good still has {ghost} ghost votes.',
+    endgameAlertFinalDay:
+      'Final day: 3 players alive. If the Demon is not executed today, the Demon\u2019s kill tonight leaves 2 alive and evil wins.',
+    endgameAlertFinalDayRisky:
+      '4 players alive. Executing anyone but the Demon leaves 3 alive, and a successful Demon kill tonight ends the game.',
+    endgameAlertFinalNight:
+      '3 players alive. If the Demon\u2019s kill succeeds tonight, evil wins.',
+    endgameAlertFinalDayTomorrow:
+      '4 players alive. A kill tonight makes tomorrow the final day.',
+    declareWinner:
+      'Declare winner',
+    declareWinnerTitle:
+      'End the game early?',
+    declareWinnerDescription:
+      'Only end the game when victory is certain. If the losing team has any way to win, however unlikely, keep playing.',
+    declareGoodWins:
+      'Good wins',
+    declareEvilWins:
+      'Evil wins',
     confirmVotes: 'Confirm Votes',
     cancelNomination: 'Cancel Nomination',
     nominee: 'Nominee',

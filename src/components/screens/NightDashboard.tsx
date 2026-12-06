@@ -22,7 +22,7 @@ import {
 } from '../atoms'
 import { RichMessage as RichMessageDisplay } from '../items/RichMessage'
 import { Grimoire } from '../items/Grimoire'
-import { MysticDivider } from '../items'
+import { MysticDivider, EndgameTracker } from '../items'
 import { ScreenFooter } from '../layouts/ScreenFooter'
 import { cn } from '../../lib/utils'
 
@@ -47,6 +47,7 @@ type Props = {
   onOpenNightFollowUp: (followUp: AvailableNightFollowUp) => void
   onStartDay: () => void
   onMainMenu: () => void
+  onDeclareWinner?: (winner: 'townsfolk' | 'demon') => void
   onShowRoleCard?: (player: PlayerState) => void
   onEditEffects?: (player: PlayerState) => void
   onOpenGrimoirePlayer?: (player: PlayerState) => void
@@ -60,6 +61,7 @@ export function NightDashboard({
   onOpenNightFollowUp,
   onStartDay,
   onMainMenu,
+  onDeclareWinner,
   onShowRoleCard,
   onEditEffects,
   onOpenGrimoirePlayer,
@@ -143,6 +145,8 @@ export function NightDashboard({
 
       {/* Content */}
       <div className='flex-1 px-4 pb-4 max-w-lg mx-auto w-full overflow-y-auto'>
+        <EndgameTracker state={state} onDeclareWinner={onDeclareWinner} />
+
         {/* Night Actions List */}
         <div className='mb-6'>
           <div className='flex items-center gap-2 mb-3 px-1'>

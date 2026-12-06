@@ -939,10 +939,15 @@ export function checkEndOfDayWinConditions(
   return checkDynamicWinConditions(state, game, ['end_of_day'], getRole)
 }
 
-export function endGame(game: Game, winner: 'townsfolk' | 'demon'): Game {
+export function endGame(
+  game: Game,
+  winner: 'townsfolk' | 'demon',
+  options: { declaredByStoryteller?: boolean } = {},
+): Game {
   const state = getCurrentState(game)
   trackEvent('game_finished', {
     winner,
+    declared_by_storyteller: options.declaredByStoryteller ?? false,
     player_count: state.players.length,
     round_count: state.round,
     script: game.scriptId,
@@ -958,7 +963,9 @@ export function endGame(game: Game, winner: 'townsfolk' | 'demon'): Game {
           key: winner === 'townsfolk' ? 'history.goodWins' : 'history.evilWins',
         },
       ],
-      data: { winner },
+      data: options.declaredByStoryteller
+        ? { winner, declaredByStoryteller: true }
+        : { winner },
     },
     { phase: 'ended', winner },
   )

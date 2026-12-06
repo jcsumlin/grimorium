@@ -1039,6 +1039,12 @@ type WinConditionCheck = {
 | `martyrdom` effect (Saint) | `after_execution` | Evil wins if player with martyrdom is executed |
 | `mayor` role | `end_of_day` | Good wins if 3 alive, no execution today, Mayor alive |
 
+### Endgame Tracker
+
+**Files:** `src/lib/endgame.ts`, `src/components/items/EndgameTracker.tsx`
+
+There is no "evil outnumbers good" win in BotC: dead players keep one ghost vote. `getEndgameStatus(state)` gives the Storyteller alive counts by true alignment, good/evil voting power (living + unspent ghost votes), the vote threshold, deaths left until 2 remain, and alerts (`all_evil`, `good_cannot_reach_threshold`, `evil_majority`, final-day/night warnings). It never ends the game itself. `EndgameTracker` shows it on the Day and Night screens with a "Declare winner" control that calls `endGame(game, winner, { declaredByStoryteller: true })`, following the official Storyteller advice to end early only when victory is certain.
+
 ---
 
 ## 11. The Screen State Machine

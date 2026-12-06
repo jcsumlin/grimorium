@@ -4,7 +4,7 @@ import { AvailableDayAction } from '../../lib/pipeline/types'
 import { useI18n, interpolate } from '../../lib/i18n'
 import { Button, Icon } from '../atoms'
 import { Grimoire } from '../items/Grimoire'
-import { MysticDivider } from '../items'
+import { MysticDivider, EndgameTracker } from '../items'
 import { ScreenFooter } from '../layouts/ScreenFooter'
 import { cn } from '../../lib/utils'
 import { BlockStatus } from '../../lib/game'
@@ -24,6 +24,7 @@ type Props = {
   onDayAction: (action: AvailableDayAction) => void
   onEndDay: () => void
   onMainMenu: () => void
+  onDeclareWinner?: (winner: 'townsfolk' | 'demon') => void
   onShowRoleCard?: (player: PlayerState) => void
   onEditEffects?: (player: PlayerState) => void
   onOpenGrimoirePlayer?: (player: PlayerState) => void
@@ -39,6 +40,7 @@ export function DayPhase({
   onDayAction,
   onEndDay,
   onMainMenu,
+  onDeclareWinner,
   onShowRoleCard,
   onEditEffects,
   onOpenGrimoirePlayer,
@@ -89,6 +91,8 @@ export function DayPhase({
 
       {/* Content */}
       <div className='flex-1 px-4 pb-4 max-w-lg mx-auto w-full overflow-y-auto'>
+        <EndgameTracker state={state} onDeclareWinner={onDeclareWinner} />
+
         {/* Night Summary Section (collapsible, default expanded) */}
         {nightSummary && (
           <div className='mb-6'>

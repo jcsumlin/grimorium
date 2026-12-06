@@ -118,6 +118,54 @@ const es: Translations = {
     noOneOnBlock: 'Nadie en la cuerda floja',
     endDayExecute: 'Terminar Día \u2014 Ejecutar a {player}',
     endDayNoExecution: 'Terminar Día \u2014 Sin Ejecución',
+
+    // Endgame tracker
+    endgameTracker:
+      'Final de partida',
+    endgameAliveSummary:
+      '{alive} vivos · {deaths} muertes más hasta que gane el mal',
+    endgameAliveSummaryOne:
+      '{alive} vivos · 1 muerte más hasta que gane el mal',
+    endgameAlertEvilMajorityNoGhosts:
+      'El mal tiene {evil} de {alive} jugadores vivos, y al bien no le quedan votos fantasma.',
+    endgameAliveGood:
+      'Buenos vivos',
+    endgameAliveEvil:
+      'Malvados vivos',
+    endgameVotesToExecute:
+      'Votos para ejecutar',
+    endgameGoodVotes:
+      'Votos del bien',
+    endgameEvilVotes:
+      'Votos del mal',
+    endgameVotesBreakdown:
+      '{alive} vivos + {ghost} fantasma',
+    endgameRulesReminder:
+      'El mal solo gana cuando quedan 2 jugadores vivos. Superar en número al bien no es una victoria: los muertos conservan un voto fantasma.',
+    endgameAlertAllEvil:
+      'Todos los jugadores vivos son malvados. El bien ya no puede nominar al Demonio, así que puedes declarar la victoria del mal.',
+    endgameAlertGoodCannotReachThreshold:
+      'El bien solo tiene {votes} votos (vivos + fantasma) pero se necesitan {threshold} para ejecutar. El bien no puede ejecutar a nadie sin votos del mal.',
+    endgameAlertEvilMajority:
+      'El mal tiene {evil} de {alive} jugadores vivos. Esto no es una victoria por sí solo: el bien aún tiene {ghost} votos fantasma.',
+    endgameAlertFinalDay:
+      'Último día: quedan 3 jugadores vivos. Si no se ejecuta al Demonio hoy, su asesinato esta noche deja 2 vivos y gana el mal.',
+    endgameAlertFinalDayRisky:
+      'Quedan 4 jugadores vivos. Ejecutar a alguien que no sea el Demonio deja 3 vivos, y un asesinato del Demonio esta noche termina la partida.',
+    endgameAlertFinalNight:
+      'Quedan 3 jugadores vivos. Si el asesinato del Demonio tiene éxito esta noche, gana el mal.',
+    endgameAlertFinalDayTomorrow:
+      'Quedan 4 jugadores vivos. Un asesinato esta noche hace que mañana sea el último día.',
+    declareWinner:
+      'Declarar ganador',
+    declareWinnerTitle:
+      '¿Terminar la partida antes?',
+    declareWinnerDescription:
+      'Termina la partida solo cuando la victoria sea segura. Si el equipo perdedor tiene alguna forma de ganar, por improbable que sea, sigue jugando.',
+    declareGoodWins:
+      'Gana el bien',
+    declareEvilWins:
+      'Gana el mal',
     confirmVotes: 'Confirmar Votos',
     cancelNomination: 'Cancelar Nominación',
     nominee: 'Nominado/a',
