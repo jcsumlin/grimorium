@@ -70,7 +70,7 @@ export function PlayerSelector({
   })
 
   return (
-    <div className='space-y-2'>
+    <div className='grid gap-2 md:grid-cols-2'>
       {filteredPlayers.map((player) => {
         const role = getRole(player.roleId)
         const isSelected = selected === player.id

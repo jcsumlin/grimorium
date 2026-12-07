@@ -348,6 +348,11 @@ export type Translations = {
   // UI
   ui: {
     effects: string
+    townSquare: string
+    hideGrimoire: string
+    showGrimoire: string
+    aliveOfTotal: string
+    phaseSetup: string
     seeRoleCard: string
     editEffects: string
     editEffectConfig: string

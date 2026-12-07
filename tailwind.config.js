@@ -10,7 +10,7 @@ export default {
     extend: {
       fontFamily: {
         tarot: ['"Cinzel"', 'serif'],
-        body: ['"Inter"', 'sans-serif'],
+        body: ['"Alegreya Sans"', 'sans-serif'],
       },
       letterSpacing: {
         'widest-xl': '0.2em',
@@ -60,6 +60,14 @@ export default {
           from: { transform: 'translateY(0)' },
           to: { transform: 'translateY(100%)' },
         },
+        'dialog-in': {
+          from: { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
+          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        'dialog-out': {
+          from: { opacity: '1', transform: 'translateY(0) scale(1)' },
+          to: { opacity: '0', transform: 'translateY(8px) scale(0.98)' },
+        },
         'overlay-in': {
           from: { opacity: '0' },
           to: { opacity: '1' },
@@ -88,6 +96,8 @@ export default {
       animation: {
         'sheet-in': 'sheet-in 0.3s cubic-bezier(0.32, 0.72, 0, 1)',
         'sheet-out': 'sheet-out 0.2s cubic-bezier(0.32, 0.72, 0, 1)',
+        'dialog-in': 'dialog-in 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+        'dialog-out': 'dialog-out 0.15s ease-in',
         'overlay-in': 'overlay-in 0.3s ease-out',
         'overlay-out': 'overlay-out 0.2s ease-out',
         'toast-in': 'toast-in 0.3s ease-out',
@@ -104,6 +114,9 @@ export default {
         },
         '.text-glow-crimson': {
           'text-shadow': '0 0 10px rgba(139, 0, 0, 0.7)',
+        },
+        '.h-app': {
+          height: 'var(--app-height)',
         },
         '.min-h-app': {
           'min-height': 'var(--app-height)',

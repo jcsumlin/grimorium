@@ -136,7 +136,7 @@ export function VotingPhase({
     <div className='min-h-app bg-gradient-to-b from-red-950 via-grimoire-blood to-grimoire-darker flex flex-col'>
       {/* Header */}
       <div className='bg-gradient-to-b from-red-900/50 to-transparent px-4 py-4'>
-        <div className='max-w-lg mx-auto'>
+        <div className='max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto'>
           {/* Back button row */}
           <div className='flex items-center mb-4'>
             <BackButton onClick={onCancel} />
@@ -163,7 +163,7 @@ export function VotingPhase({
       </div>
 
       {/* Vote Tally */}
-      <div className='px-4 max-w-lg mx-auto w-full'>
+      <div className='px-4 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full'>
         <div className='flex justify-around py-4 border-b border-white/10'>
           <div className='text-center'>
             <div
@@ -191,7 +191,7 @@ export function VotingPhase({
 
       {/* Current Block Info */}
       {blockStatus && (
-        <div className='px-4 max-w-lg mx-auto w-full'>
+        <div className='px-4 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full'>
           <div className='bg-amber-900/20 border border-amber-500/30 rounded-lg p-3 mt-3'>
             <div className='flex items-center gap-2'>
               <Icon name='swords' size='sm' className='text-amber-400' />
@@ -212,8 +212,8 @@ export function VotingPhase({
       )}
 
       {/* Vote Input Area */}
-      <div className='flex-1 px-4 py-3 pb-4 max-w-lg mx-auto w-full overflow-y-auto'>
-        <div className='space-y-2'>
+      <div className='flex-1 px-4 py-3 pb-4 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full overflow-y-auto'>
+        <div className='grid gap-2 md:grid-cols-2'>
           {sortedPlayers.map((player) => {
             const isDead = hasEffect(player, 'dead')
             const isNominee = player.id === nomineeId
@@ -318,7 +318,7 @@ export function VotingPhase({
       </div>
 
       {/* Outcome Preview */}
-      <div className='px-4 max-w-lg mx-auto w-full'>
+      <div className='px-4 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full'>
         <div
           className={cn(
             'rounded-lg p-3 text-center border mb-4',

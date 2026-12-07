@@ -381,6 +381,11 @@ const en: Translations = {
 
   ui: {
     effects: 'Effects',
+    townSquare: 'Town Square',
+    hideGrimoire: 'Close the Grimoire',
+    showGrimoire: 'Open the Grimoire',
+    aliveOfTotal: '{alive} of {total} alive',
+    phaseSetup: 'Setup',
     seeRoleCard: 'See Role Card',
     editEffects: 'Edit Effects',
     editEffectConfig: 'Edit Effect',

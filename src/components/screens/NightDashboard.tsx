@@ -117,7 +117,7 @@ export function NightDashboard({
     <div className='min-h-app bg-gradient-to-b from-indigo-950 via-grimoire-purple to-grimoire-darker flex flex-col'>
       {/* Header */}
       <div className='bg-gradient-to-b from-indigo-900/50 to-transparent px-4 py-4'>
-        <div className='max-w-lg mx-auto'>
+        <div className='max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto'>
           {/* Menu button row */}
           <div className='flex items-center mb-4'>
             <button
@@ -144,7 +144,7 @@ export function NightDashboard({
       </div>
 
       {/* Content */}
-      <div className='flex-1 px-4 pb-4 max-w-lg mx-auto w-full overflow-y-auto'>
+      <div className='flex-1 px-4 pb-4 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full overflow-y-auto'>
         <EndgameTracker state={state} onDeclareWinner={onDeclareWinner} />
 
         {/* Night Actions List */}
