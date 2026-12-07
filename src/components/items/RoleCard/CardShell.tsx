@@ -82,18 +82,24 @@ export function CardShell({ teamId, icon, children }: CardShellProps) {
     >
       <div
         className={cn(
-          'animate-card-float card-border-glow relative rounded-xl border-2 overflow-hidden aspect-[2.5/3.5] flex flex-col',
+          // No overflow-hidden here: with it, aspect-ratio becomes a hard
+          // height and long text gets clipped. Without it the ratio is a
+          // minimum and the card grows to fit its content.
+          'animate-card-float card-border-glow relative rounded-xl border-2 aspect-[2.5/3.5] flex flex-col',
           team.colors.cardBg,
           team.colors.cardBorder,
         )}
       >
-        {/* Holographic foil shimmer overlay */}
-        <div className='card-shimmer' />
+        {/* Decorative overlays, clipped to the card's rounded shape */}
+        <div className='absolute inset-0 rounded-[10px] overflow-hidden pointer-events-none z-20'>
+          {/* Holographic foil shimmer overlay */}
+          <div className='card-shimmer' />
 
-        {/* Team-specific overlays */}
-        {teamId === 'demon' && <div className='card-scanlines' />}
-        {teamId === 'minion' && <MinionParticles />}
-        {teamId === 'townsfolk' && <TownsfolkParticles />}
+          {/* Team-specific overlays */}
+          {teamId === 'demon' && <div className='card-scanlines' />}
+          {teamId === 'minion' && <MinionParticles />}
+          {teamId === 'townsfolk' && <TownsfolkParticles />}
+        </div>
 
         {/* Inner decorative border — team-specific frame style */}
         <div
@@ -114,7 +120,7 @@ export function CardShell({ teamId, icon, children }: CardShellProps) {
         ))}
 
         {/* Card Content */}
-        <div className='relative z-10 px-4 py-5 sm:px-8 sm:py-10 bg-parchment-texture flex-1 flex flex-col justify-center'>
+        <div className='relative z-10 rounded-[10px] px-4 py-5 sm:px-8 sm:py-10 bg-parchment-texture flex-1 flex flex-col justify-center'>
           {children}
         </div>
       </div>
