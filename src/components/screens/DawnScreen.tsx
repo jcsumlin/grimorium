@@ -21,7 +21,7 @@ export function DawnScreen({ state, deaths, round, onContinue }: Props) {
     <div className='min-h-app bg-gradient-to-b from-amber-950 via-orange-950 to-grimoire-dark flex flex-col'>
       {/* Header */}
       <div className='bg-gradient-to-b from-amber-900/40 to-transparent px-4 py-6'>
-        <div className='max-w-lg mx-auto text-center'>
+        <div className='max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto text-center'>
           <div className='flex justify-center mb-3'>
             <Icon
               name='sunrise'
@@ -40,7 +40,7 @@ export function DawnScreen({ state, deaths, round, onContinue }: Props) {
 
       {/* Deaths */}
       <div className='flex-1 flex items-center justify-center px-4 pb-4'>
-        <div className='max-w-lg mx-auto w-full'>
+        <div className='max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full'>
           {deadPlayers.length === 0 ? (
             <div className='text-center py-12'>
               <Icon

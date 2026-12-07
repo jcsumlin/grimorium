@@ -381,6 +381,11 @@ const es: Translations = {
 
   ui: {
     effects: 'Efectos',
+    townSquare: 'Plaza del Pueblo',
+    hideGrimoire: 'Cerrar el Grimorio',
+    showGrimoire: 'Abrir el Grimorio',
+    aliveOfTotal: '{alive} de {total} vivos',
+    phaseSetup: 'Preparación',
     seeRoleCard: 'Ver Carta de Rol',
     editEffects: 'Editar Efectos',
     editEffectConfig: 'Editar Efecto',

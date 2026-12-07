@@ -79,11 +79,11 @@ export function GameOver({ state, onMainMenu, onShowHistory }: Props) {
           />
 
           {/* Final Roles */}
-          <div className='max-w-sm mx-auto'>
+          <div className='max-w-sm md:max-w-2xl mx-auto'>
             <h2 className='font-tarot text-sm text-parchment-400 tracking-wider uppercase mb-4'>
               {t.game.finalRoles}
             </h2>
-            <div className='space-y-2'>
+            <div className='grid gap-2 md:grid-cols-2 md:gap-x-6'>
               {state.players.map((player) => {
                 const role = getRole(getTrueRoleId(player))
                 const isDead = hasEffect(player, 'dead')
@@ -131,7 +131,7 @@ export function GameOver({ state, onMainMenu, onShowHistory }: Props) {
       </div>
 
       {/* Footer */}
-      <div className='px-4 pb-8 max-w-lg mx-auto w-full space-y-3'>
+      <div className='px-4 pb-8 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full space-y-3'>
         <Button
           onClick={onShowHistory}
           fullWidth

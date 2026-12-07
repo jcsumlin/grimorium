@@ -34,7 +34,7 @@ export function CannibalFakeAbilityUI({
 
   return (
     <div className='min-h-app bg-gradient-to-b from-grimoire-purple via-grimoire-dark to-grimoire-darker flex flex-col p-6'>
-      <div className='max-w-lg w-full mx-auto flex-1'>
+      <div className='max-w-lg md:max-w-2xl xl:max-w-3xl w-full mx-auto flex-1'>
         <div className='text-center mb-6'>
           <div className='w-16 h-16 mx-auto rounded-full bg-amber-500/10 border border-amber-400/30 flex items-center justify-center mb-4'>
             <Icon name='chefHat' size='2xl' className='text-amber-400' />
@@ -63,7 +63,7 @@ export function CannibalFakeAbilityUI({
         </div>
       </div>
 
-      <div className='max-w-lg w-full mx-auto'>
+      <div className='max-w-lg md:max-w-2xl xl:max-w-3xl w-full mx-auto'>
         <Button
           onClick={() => selected && onComplete(selected)}
           disabled={!selected}

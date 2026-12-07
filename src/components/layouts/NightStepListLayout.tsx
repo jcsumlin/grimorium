@@ -118,7 +118,7 @@ export function NightStepListLayout({
       </div>
 
       {/* Steps List */}
-      <div className='flex-1 px-4 pb-6 max-w-lg mx-auto w-full'>
+      <div className='flex-1 px-4 pb-6 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full'>
         <div className='flex items-center gap-2 mb-3 px-1'>
           <Icon
             name='listOrdered'

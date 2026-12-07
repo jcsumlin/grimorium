@@ -51,7 +51,7 @@ export function NarratorSetupLayout({
     >
       {/* Audience Banner */}
       {audience === 'narrator' && (
-        <div className='mx-4 mt-4 mb-0 max-w-lg self-center w-full'>
+        <div className='mx-4 mt-4 mb-0 max-w-lg md:max-w-2xl xl:max-w-3xl self-center w-full'>
           <div className='flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-900/30 border border-blue-500/30'>
             <Icon name='eye' size='sm' className='text-blue-400 flex-shrink-0' />
             <span className='text-blue-300 text-xs'>
@@ -61,7 +61,7 @@ export function NarratorSetupLayout({
         </div>
       )}
       {isPlayerChoice && (
-        <div className='mx-4 mt-4 mb-0 max-w-lg self-center w-full'>
+        <div className='mx-4 mt-4 mb-0 max-w-lg md:max-w-2xl xl:max-w-3xl self-center w-full'>
           <div className='flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-900/40 border border-amber-500/40'>
             <Icon
               name='userRound'
@@ -108,7 +108,7 @@ export function NarratorSetupLayout({
       </div>
 
       {/* Content */}
-      <div className='flex-1 px-4 pb-4 max-w-lg mx-auto w-full overflow-y-auto'>
+      <div className='flex-1 px-4 pb-4 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full overflow-y-auto'>
         {children}
       </div>
 

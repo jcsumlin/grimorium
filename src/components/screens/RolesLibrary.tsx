@@ -125,7 +125,7 @@ export function RolesLibrary({
 
       {/* Role List */}
       <div className='flex-1 overflow-y-auto px-4 pb-6'>
-        <div className='space-y-6 max-w-lg mx-auto w-full'>
+        <div className='space-y-6 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full'>
           {rolesByTeam.map(({ teamId, team, roles }) => {
             const teamTranslation = t.teams[teamId as keyof typeof t.teams]
             const isEvil = team.isEvil

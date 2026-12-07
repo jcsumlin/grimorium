@@ -17,7 +17,7 @@ export function ScreenFooter({
         borderColor,
       )}
     >
-      <div className='max-w-lg mx-auto'>{children}</div>
+      <div className='max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto'>{children}</div>
     </div>
   )
 }

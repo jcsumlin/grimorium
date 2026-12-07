@@ -55,7 +55,9 @@ import { GameOver } from './GameOver'
 import { HistoryView } from './HistoryView'
 import { ScriptQrButton } from '../items/ScriptQrButton'
 import { GrimoireModal, type GrimoireIntent } from '../items/GrimoireModal'
+import { GrimoireSidebar } from '../items/GrimoireSidebar'
 import { Icon, LanguagePicker } from '../atoms'
+import { cn } from '../../lib/utils'
 import { NightActionResult, SetupActionResult } from '../../lib/roles/types'
 import type { FC } from 'react'
 import { SetupActionsScreen } from './SetupActionsScreen'
@@ -110,6 +112,22 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
 
   // Player-facing state — set by PlayerFacingScreen wrapper inside NightAction components
   const [isPlayerFacing, setIsPlayerFacing] = useState(false)
+  // Desktop: whether the Storyteller has closed the grimoire side page.
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+  const setSidebarCollapsedPersisted = useCallback((value: boolean) => {
+    setSidebarCollapsed(value)
+    try {
+      localStorage.setItem(SIDEBAR_COLLAPSED_KEY, value ? '1' : '0')
+    } catch {
+      // Storage unavailable (private mode) — the toggle still works in-session.
+    }
+  }, [])
   const playerFacingCtx = useMemo(
     () => ({ setPlayerFacing: setIsPlayerFacing }),
     [],
@@ -907,11 +925,46 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
     screen.type !== 'grimoire_role_card' &&
     !isPlayerFacing
 
+  // Desktop "open grimoire" spread: the Storyteller's grimoire sits on the
+  // left page whenever the screen is Storyteller-only. It is never shown on
+  // player-facing screens or the shown-to-player role card.
+  const sidebarAllowed = showFloatingButtons
+  const sidebarOpen = sidebarAllowed && !sidebarCollapsed
+
+  const openGrimoirePlayer = (player: PlayerState) => {
+    setGrimoireIntent({ view: 'player_detail', player })
+    setShowGrimoire(true)
+  }
+
   return (
-    <div className='relative'>
-      <PlayerFacingContext.Provider value={playerFacingCtx}>
-        {renderScreen()}
-      </PlayerFacingContext.Provider>
+    <div className='relative lg:flex lg:h-app'>
+      {sidebarOpen && (
+        <aside className='hidden lg:block w-[380px] xl:w-[420px] shrink-0 h-app'>
+          <GrimoireSidebar
+            state={state}
+            onPlayerSelect={openGrimoirePlayer}
+            onOpenHistory={() => setShowHistory(true)}
+            onCollapse={() => setSidebarCollapsedPersisted(true)}
+          />
+        </aside>
+      )}
+
+      <main className='relative flex-1 min-w-0 lg:h-app lg:overflow-y-auto'>
+        <PlayerFacingContext.Provider value={playerFacingCtx}>
+          {renderScreen()}
+        </PlayerFacingContext.Provider>
+      </main>
+
+      {sidebarAllowed && sidebarCollapsed && (
+        <button
+          onClick={() => setSidebarCollapsedPersisted(false)}
+          title={t.ui.showGrimoire}
+          className='hidden lg:flex fixed top-4 left-4 z-40 items-center gap-2 h-10 pl-3 pr-4 rounded-full bg-grimoire-dark/90 border border-mystic-gold/30 text-mystic-gold font-tarot text-xs tracking-widest uppercase shadow-lg hover:border-mystic-gold/60 transition-colors'
+        >
+          <Icon name='panelLeftOpen' size='sm' />
+          {t.game.grimoire}
+        </button>
+      )}
 
       {/* Floating Language Toggle */}
       <div className='fixed top-4 right-4 z-50'>
@@ -920,14 +973,17 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
 
       {/* Floating Action Buttons */}
       {showFloatingButtons && (
-        <div className='fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 flex flex-col gap-2'>
+        <div className='fixed bottom-[calc(max(1rem,env(safe-area-inset-bottom))+5.5rem)] right-4 z-40 flex flex-col gap-2'>
           <ScriptQrButton scriptId={game.scriptId} />
           <button
             onClick={() => {
               setGrimoireIntent({ view: 'list' })
               setShowGrimoire(true)
             }}
-            className='w-12 h-12 rounded-full bg-grimoire-dark/90 border border-mystic-gold/30 text-mystic-gold flex items-center justify-center shadow-lg hover:bg-grimoire-dark hover:border-mystic-gold/50 transition-colors'
+            className={cn(
+              'w-12 h-12 rounded-full bg-grimoire-dark/90 border border-mystic-gold/30 text-mystic-gold flex items-center justify-center shadow-lg hover:bg-grimoire-dark hover:border-mystic-gold/50 transition-colors',
+              sidebarOpen && 'lg:hidden',
+            )}
             title={t.game.grimoire}
           >
             <Icon name='bookUser' size='md' />
@@ -935,7 +991,10 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
 
           <button
             onClick={() => setShowHistory(true)}
-            className='w-12 h-12 rounded-full bg-grimoire-dark/90 border border-parchment-500/30 text-parchment-400 flex items-center justify-center shadow-lg hover:bg-grimoire-dark hover:border-parchment-400/50 hover:text-parchment-300 transition-colors'
+            className={cn(
+              'w-12 h-12 rounded-full bg-grimoire-dark/90 border border-parchment-500/30 text-parchment-400 flex items-center justify-center shadow-lg hover:bg-grimoire-dark hover:border-parchment-400/50 hover:text-parchment-300 transition-colors',
+              sidebarOpen && 'lg:hidden',
+            )}
             title={t.common.history}
           >
             <Icon name='history' size='md' />
@@ -957,6 +1016,8 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
     </div>
   )
 }
+
+const SIDEBAR_COLLAPSED_KEY = 'grimorium.sidebarCollapsed'
 
 /** The intents an action result asks the pipeline to resolve, in order. */
 function collectIntents(result: {

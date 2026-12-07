@@ -121,7 +121,7 @@ export function RolePickerGrid({
             </div>
 
             {/* Card Grid */}
-            <div className='grid grid-cols-2 gap-2'>
+            <div className='grid grid-cols-2 xl:grid-cols-3 gap-2'>
               {teamRoles.map((role) => {
                 const isSelected = selected.includes(role.id)
                 const isDisabled = !isSelected && isAtMax

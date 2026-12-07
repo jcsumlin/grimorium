@@ -96,7 +96,7 @@ export function NominationScreen({
     <div className='min-h-app bg-gradient-to-b from-red-950 via-grimoire-blood to-grimoire-darker flex flex-col'>
       {/* Header */}
       <div className='sticky top-0 z-10 bg-grimoire-dark/95 backdrop-blur-sm border-b border-red-500/30 px-4 py-3'>
-        <div className='flex items-center gap-3 max-w-lg mx-auto'>
+        <div className='flex items-center gap-3 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto'>
           <BackButton onClick={onBack} />
           <div>
             <h1 className='font-tarot text-lg text-parchment-100 tracking-wider uppercase'>
@@ -107,7 +107,7 @@ export function NominationScreen({
       </div>
 
       {/* Content */}
-      <div className='flex-1 px-4 py-6 max-w-lg mx-auto w-full'>
+      <div className='flex-1 px-4 py-6 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full'>
         {/* Nominator Selection */}
         <div className='mb-6'>
           <label className='flex items-center gap-2 text-parchment-400 text-xs tracking-wider uppercase mb-3'>

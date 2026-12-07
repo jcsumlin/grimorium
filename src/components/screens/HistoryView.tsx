@@ -40,7 +40,7 @@ export function HistoryView({ game, onClose }: Props) {
     <div className='min-h-app bg-gradient-to-b from-grimoire-purple via-grimoire-dark to-grimoire-darker'>
       {/* Header */}
       <div className='sticky top-0 z-10 bg-grimoire-dark/95 backdrop-blur-sm border-b border-mystic-gold/20 px-4 py-3'>
-        <div className='flex items-center gap-3 max-w-lg mx-auto'>
+        <div className='flex items-center gap-3 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto'>
           <BackButton onClick={onClose} />
           <div className='flex items-center gap-3'>
             <Icon name='history' size='md' className='text-mystic-gold' />
@@ -52,7 +52,7 @@ export function HistoryView({ game, onClose }: Props) {
       </div>
 
       {/* Event List - Simple, no cards */}
-      <div className='max-w-lg mx-auto px-4 py-4'>
+      <div className='max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto px-4 py-4'>
         <div className='space-y-0'>
           {game.history
             .filter((entry) => entry.message.length > 0) // Hide entries with no message

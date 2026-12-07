@@ -211,7 +211,7 @@ export function PlayerPickerList({
               <div className='text-xs font-tarot tracking-wider text-parchment-400/80 uppercase ml-1 mb-1'>
                 {group.label}
               </div>
-              <div className='space-y-2'>
+              <div className='grid gap-2 md:grid-cols-2'>
                 {groupPlayers.map(renderPlayer)}
               </div>
             </div>
@@ -221,7 +221,9 @@ export function PlayerPickerList({
     )
   }
 
-  return <div className='space-y-2'>{players.map(renderPlayer)}</div>
+  return (
+    <div className='grid gap-2 md:grid-cols-2'>{players.map(renderPlayer)}</div>
+  )
 }
 
 // ============================================================================

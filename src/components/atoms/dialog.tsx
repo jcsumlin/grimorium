@@ -73,7 +73,7 @@ const DialogContent = React.forwardRef<
   // because the sheet is at translateY(100%) (off-screen) at that point,
   // so removing the translate offset is invisible.
   const handleAnimationStart = useCallback((e: React.AnimationEvent) => {
-    if (e.animationName === 'sheet-in') {
+    if (e.animationName === 'sheet-in' || e.animationName === 'dialog-in') {
       setDragY(0)
       setIsDragging(false)
       setDragDismissing(false)
@@ -151,27 +151,34 @@ const DialogContent = React.forwardRef<
         ref={ref}
         onAnimationStart={handleAnimationStart}
         className={cn(
-          'fixed z-50 w-full max-w-lg',
+          'fixed z-50 w-full max-w-lg mx-auto',
           // Mobile: bottom sheet style
           'bottom-0 left-0 right-0 max-h-[85vh]',
+          // Tablet / laptop: centred modal. inset-0 + m-auto + h-fit centres
+          // without `transform`, which the open/close keyframes own.
+          'md:inset-0 md:m-auto md:h-fit md:max-w-xl md:max-h-[85vh]',
           // Styling
           'bg-grimoire-dark border-t border-mystic-gold/30 rounded-t-2xl',
-          'overflow-hidden flex flex-col',
+          'md:border md:rounded-2xl md:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(212,175,55,0.08)]',
+          'overflow-hidden flex flex-col focus:outline-none',
           // Keyframe animations for open/close — uses `transform` which is
           // independent of the CSS `translate` property used for drag offset
           'data-[state=open]:animate-sheet-in data-[state=closed]:animate-sheet-out',
+          'md:data-[state=open]:animate-dialog-in md:data-[state=closed]:animate-dialog-out',
           className,
         )}
         style={contentStyle}
         {...props}
       >
         {/* Drag handle area — main drag target */}
-        <div {...bind()} className='flex justify-center py-3 cursor-grab active:cursor-grabbing touch-none'>
+        <div {...bind()} className='flex justify-center py-3 cursor-grab active:cursor-grabbing touch-none md:hidden'>
           <div className={cn(
             'w-12 h-1 rounded-full transition-all duration-150',
             isDragging ? 'bg-parchment-500/60 w-16' : 'bg-parchment-500/30',
           )} />
         </div>
+        {/* No drag handle on desktop — keep the header clear of the close button */}
+        <div className='hidden md:block h-6 shrink-0' />
         <DialogContentInner bodyRef={bodyRef}>
           {children}
         </DialogContentInner>

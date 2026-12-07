@@ -131,7 +131,7 @@ export function RoleAssignment({
     <div className='min-h-app bg-gradient-to-b from-grimoire-purple via-grimoire-dark to-grimoire-darker flex flex-col'>
       {/* Header */}
       <div className='sticky top-0 z-10 bg-grimoire-dark/95 backdrop-blur-sm border-b border-mystic-gold/20 px-4 py-3'>
-        <div className='flex items-center gap-3 max-w-lg mx-auto'>
+        <div className='flex items-center gap-3 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto'>
           <BackButton onClick={onBack} />
           <div>
             <h1 className='font-tarot text-lg text-parchment-100 tracking-wider uppercase'>
@@ -147,7 +147,7 @@ export function RoleAssignment({
       {/* Warning */}
       {!demonWillBeAssigned && selectedRoles.some(isDemonRole) && (
         <div className='px-4 py-3 bg-mystic-crimson/20 border-b border-red-500/30'>
-          <div className='max-w-lg mx-auto flex items-start gap-2'>
+          <div className='max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto flex items-start gap-2'>
             <Icon
               name='alertTriangle'
               size='sm'
@@ -161,7 +161,7 @@ export function RoleAssignment({
       )}
 
       {/* Content */}
-      <div className='flex-1 px-4 py-4 max-w-lg mx-auto w-full overflow-y-auto'>
+      <div className='flex-1 px-4 py-4 max-w-lg md:max-w-2xl xl:max-w-3xl mx-auto w-full overflow-y-auto'>
         {/* Summary */}
         <div className='rounded-xl border border-white/10 bg-white/5 p-4 mb-4'>
           <div className='flex items-center gap-2 mb-3'>
