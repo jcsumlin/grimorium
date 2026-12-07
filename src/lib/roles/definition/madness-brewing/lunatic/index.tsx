@@ -4,7 +4,7 @@ import {
   SetupActionProps,
   SetupActionResult,
 } from '../../../types'
-import { getAllRoles, getTrueTeam } from '../../../index'
+import { getScriptRoles, getTrueTeam } from '../../../index'
 import {
   useI18n,
   registerRoleTranslations,
@@ -20,14 +20,17 @@ import en from './i18n/en'
 registerRoleTranslations('lunatic', 'en', en)
 
 /** Demon characters the Lunatic may believe they are; those in play first. */
-export function getLunaticBelievedRoleOptions(state: GameState) {
+export function getLunaticBelievedRoleOptions(
+  state: GameState,
+  scriptId?: string,
+) {
   const demonsInPlay = new Set(
     state.players
       .filter((p) => getTrueTeam(p) === 'demon')
       .map((p) => p.roleId),
   )
   return (
-    getAllRoles()
+    getScriptRoles(scriptId)
       // Entries can be undefined while modules are still loading
       .filter((role) => !!role && role.team === 'demon')
       .sort(
@@ -55,11 +58,19 @@ export function createLunaticSetupResult(
   }
 }
 
-function LunaticSetupAction({ player, state, onComplete }: SetupActionProps) {
+function LunaticSetupAction({
+  player,
+  state,
+  scriptId,
+  onComplete,
+}: SetupActionProps) {
   const { language } = useI18n()
   const roleT = getRoleTranslations('lunatic', language)
   const [selectedRole, setSelectedRole] = useState<string | null>(null)
-  const options = useMemo(() => getLunaticBelievedRoleOptions(state), [state])
+  const options = useMemo(
+    () => getLunaticBelievedRoleOptions(state, scriptId),
+    [state, scriptId],
+  )
 
   return (
     <SetupActionLayout

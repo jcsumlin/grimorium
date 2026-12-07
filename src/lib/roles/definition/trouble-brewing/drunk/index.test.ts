@@ -60,3 +60,16 @@ it('does not grant another believed role its passive effects', () => {
     result.addEffects?.['drunk-player']?.map((effect) => effect.type),
   ).toEqual(['drunk'])
 })
+
+it('only offers Townsfolk from the game script', () => {
+  const state = makeState({
+    players: [makePlayer({ roleId: 'drunk' }), makePlayer({ roleId: 'imp' })],
+  })
+
+  const ids = getDrunkBelievedRoleOptions(state, 'trouble-brewing').map(
+    (role) => role.id,
+  )
+
+  expect(ids).toContain('empath')
+  expect(ids).not.toContain('oracle')
+})

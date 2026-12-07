@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { PipelineInputProps, ExecuteIntent } from '../../lib/pipeline/types'
 import { useI18n, getRoleTranslations, interpolate } from '../../lib/i18n'
-import { getAllRoles } from '../../lib/roles'
+import { getScriptRoles } from '../../lib/roles'
 import { isGoodTeam } from '../../lib/teams'
 import { RolePickerGrid } from '../inputs/RolePickerGrid'
 import { Button, Icon } from '../atoms'
@@ -14,6 +14,7 @@ import { Button, Icon } from '../atoms'
 export function CannibalFakeAbilityUI({
   state,
   intent,
+  scriptId,
   onComplete,
 }: PipelineInputProps) {
   const { t, language } = useI18n()
@@ -26,10 +27,10 @@ export function CannibalFakeAbilityUI({
 
   const goodRoles = useMemo(
     () =>
-      getAllRoles().filter(
-        (role) => !!role && isGoodTeam(role.team) && role.id !== 'villager',
+      getScriptRoles(scriptId).filter(
+        (role) => !!role && isGoodTeam(role.team),
       ),
-    [],
+    [scriptId],
   )
 
   return (

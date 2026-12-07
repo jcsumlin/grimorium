@@ -168,6 +168,12 @@ const DialogContent = React.forwardRef<
           className,
         )}
         style={contentStyle}
+        // Our sheets are titled but carry no <DialogDescription>. Radix
+        // recommends an explicit undefined here so screen readers don't
+        // point at a missing element (and it stops the console warning).
+        // A dialog that renders <DialogDescription> must pass
+        // aria-describedby={<its id>} to override this.
+        aria-describedby={undefined}
         {...props}
       >
         {/* Drag handle area — main drag target */}

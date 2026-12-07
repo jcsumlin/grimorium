@@ -109,7 +109,7 @@ const definition: RoleDefinition = {
 
   RoleReveal: DefaultRoleReveal,
 
-  NightAction: ({ state, player, onComplete }) => {
+  NightAction: ({ game, state, player, onComplete }) => {
     const { t, language } = useI18n()
     const roleT = getRoleTranslations('grandmother', language)
     const roleName = getRoleName('grandmother', language)
@@ -246,6 +246,7 @@ const definition: RoleDefinition = {
           roleName={roleName}
           playerName={player.name}
           state={state}
+          scriptId={game.scriptId}
           onComplete={(roleId: string) => {
             setFakeRoleId(roleId)
             setPhase('step_list')

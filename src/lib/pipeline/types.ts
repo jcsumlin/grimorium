@@ -94,6 +94,8 @@ export type IntentHandler = {
 export type PipelineInputProps = {
   state: GameState
   intent: Intent
+  /** The game's script, so pickers only offer characters on it. */
+  scriptId?: string
   onComplete: (result: unknown) => void
 }
 

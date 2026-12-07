@@ -78,4 +78,14 @@ describe('Marionette setup', () => {
     expect(options).not.toContain('fortune_teller')
     expect(options).toContain('oracle')
   })
+  it('only offers Townsfolk from the game script', () => {
+    const state = makeState({
+      players: [makePlayer({ roleId: 'monk' }), makePlayer({ roleId: 'imp' })],
+    })
+    const options = getMarionetteReplacementOptions(state, 'trouble-brewing').map(
+      (r) => r.id,
+    )
+    expect(options).toContain('empath')
+    expect(options).not.toContain('oracle')
+  })
 })

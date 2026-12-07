@@ -4,7 +4,7 @@ import {
   SetupActionProps,
   SetupActionResult,
 } from '../../../types'
-import { getAllRoles, getRole } from '../../../index'
+import { getScriptRoles, getRole } from '../../../index'
 import { getEffect } from '../../../../effects'
 import {
   useI18n,
@@ -22,9 +22,12 @@ import es from './i18n/es'
 registerRoleTranslations('drunk', 'en', en)
 registerRoleTranslations('drunk', 'es', es)
 
-export function getDrunkBelievedRoleOptions(state: GameState) {
+export function getDrunkBelievedRoleOptions(
+  state: GameState,
+  scriptId?: string,
+) {
   const rolesInPlay = new Set(state.players.map((player) => player.roleId))
-  return getAllRoles().filter(
+  return getScriptRoles(scriptId).filter(
     (role): role is RoleDefinition =>
       !!role &&
       role.team === 'townsfolk' &&
@@ -77,13 +80,18 @@ export function createDrunkSetupResult(
  * NightAction is null for the same reason.
  */
 
-function DrunkSetupAction({ player, state, onComplete }: SetupActionProps) {
+function DrunkSetupAction({
+  player,
+  state,
+  scriptId,
+  onComplete,
+}: SetupActionProps) {
   const { t, language } = useI18n()
   const roleT = getRoleTranslations('drunk', language)
   const [selectedRole, setSelectedRole] = useState<string | null>(null)
 
   // The Drunk must believe they are an out-of-play Townsfolk character.
-  const townsfolkRoles = getDrunkBelievedRoleOptions(state)
+  const townsfolkRoles = getDrunkBelievedRoleOptions(state, scriptId)
 
   const handleSelect = (roleId: string) => {
     setSelectedRole((prev) => (prev === roleId ? null : roleId))

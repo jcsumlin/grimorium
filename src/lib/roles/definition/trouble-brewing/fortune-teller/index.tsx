@@ -190,7 +190,7 @@ const definition: RoleDefinition = {
 
   RoleReveal: DefaultRoleReveal,
 
-  NightAction: ({ state, player, onComplete }) => {
+  NightAction: ({ game, state, player, onComplete }) => {
     const { t, language } = useI18n()
 
     const roleT = getRoleTranslations('fortune_teller', language)
@@ -424,6 +424,7 @@ const definition: RoleDefinition = {
           ambiguousPlayers={ambiguousPlayers}
           context='team'
           state={state}
+          scriptId={game.scriptId}
           roleIcon='eye'
           roleName={getRoleName('fortune_teller', language)}
           playerName={player.name}

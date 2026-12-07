@@ -4,7 +4,7 @@ import {
   SetupActionProps,
   SetupActionResult,
 } from '../../../types'
-import { getAllRoles, getRole, getTrueTeam } from '../../../index'
+import { getScriptRoles, getRole, getTrueTeam } from '../../../index'
 import {
   useI18n,
   registerRoleTranslations,
@@ -27,9 +27,12 @@ registerRoleTranslations('marionette', 'en', en)
  * Townsfolk that can replace the Marionette token: not in play, and without
  * a setup action of their own (that setup would otherwise be skipped).
  */
-export function getMarionetteReplacementOptions(state: GameState) {
+export function getMarionetteReplacementOptions(
+  state: GameState,
+  scriptId?: string,
+) {
   const rolesInPlay = new Set(state.players.map((p) => p.roleId))
-  return getAllRoles().filter(
+  return getScriptRoles(scriptId).filter(
     (role) =>
       !!role && // can be undefined while modules are still loading
       role.team === 'townsfolk' &&
@@ -96,6 +99,7 @@ export function createMarionetteSetupResult(
 function MarionetteSetupAction({
   player,
   state,
+  scriptId,
   onComplete,
 }: SetupActionProps) {
   const { language } = useI18n()
@@ -104,7 +108,7 @@ function MarionetteSetupAction({
   const [marionette, setMarionette] = useState<string | null>(null)
 
   const replacementOptions = useMemo(
-    () => getMarionetteReplacementOptions(state),
+    () => getMarionetteReplacementOptions(state, scriptId),
     [state],
   )
   const candidates = useMemo(
