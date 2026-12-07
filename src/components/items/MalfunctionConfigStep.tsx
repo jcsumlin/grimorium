@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { getAllRoles } from '../../lib/roles'
+import { getScriptRoles } from '../../lib/roles'
 import { GameState } from '../../lib/types'
 import { useI18n } from '../../lib/i18n'
 import { Icon, Button } from '../atoms'
@@ -35,6 +35,8 @@ type RoleProps = {
   roleName: string
   playerName: string
   state: GameState
+  /** The game's script; the picker only offers characters on it. */
+  scriptId?: string
   reason?: 'malfunction' | 'registration'
   onComplete: (result: string) => void
 }
@@ -196,11 +198,11 @@ function BooleanPicker({ trueLabel, falseLabel, onComplete }: BooleanProps) {
 // ROLE PICKER
 // ============================================================================
 
-function RolePicker({ state, onComplete }: RoleProps) {
+function RolePicker({ state, scriptId, onComplete }: RoleProps) {
   const { t } = useI18n()
   const [selectedRole, setSelectedRole] = useState<string | null>(null)
 
-  const allRoles = getAllRoles()
+  const allRoles = getScriptRoles(scriptId)
 
   const handleSelect = (roleId: string) => {
     setSelectedRole((prev) => (prev === roleId ? null : roleId))

@@ -1,11 +1,11 @@
 import { useState, useMemo } from 'react'
-import { GameState, PlayerState } from '../../lib/types'
+import { Game, GameState, PlayerState } from '../../lib/types'
 import {
   EffectToAdd,
   RoleDefinition,
   NightActionResult,
 } from '../../lib/roles/types'
-import { getRole, getAllRoles } from '../../lib/roles/index'
+import { getRole, getScriptRoles } from '../../lib/roles/index'
 import { getTeam, TeamId } from '../../lib/teams'
 import { useI18n, getRoleName, getRoleTranslations } from '../../lib/i18n'
 import { RoleCard } from '../items/RoleCard'
@@ -66,6 +66,8 @@ type Phase =
 
 type Props = {
   config: InfoRoleConfig
+  /** The running game; its script limits the malfunction role picker. */
+  game?: Game
   state: GameState
   player: PlayerState
   onComplete: (result: NightActionResult) => void
@@ -96,6 +98,7 @@ export function buildInfoPingEffects(
 
 export function InfoRoleNightAction({
   config,
+  game,
   state,
   player,
   onComplete,
@@ -124,7 +127,7 @@ export function InfoRoleNightAction({
   )
 
   // All defined roles of target team (for malfunction role picker)
-  const targetTeamAllRoles = getAllRoles().filter(
+  const targetTeamAllRoles = getScriptRoles(game?.scriptId).filter(
     (r) => r.team === config.targetTeam,
   )
 

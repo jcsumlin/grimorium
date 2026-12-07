@@ -84,7 +84,7 @@ const definition: RoleDefinition = {
 
   RoleReveal: DefaultRoleReveal,
 
-  NightAction: ({ state, player, onComplete }) => {
+  NightAction: ({ game, state, player, onComplete }) => {
     const { t, language } = useI18n()
     const [phase, setPhase] = useState<Phase>('step_list')
     const [perceptionOverrides, setPerceptionOverrides] = useState<
@@ -294,6 +294,7 @@ const definition: RoleDefinition = {
           ambiguousPlayers={ambiguousPlayers}
           context='alignment'
           state={state}
+          scriptId={game.scriptId}
           roleIcon='handHeart'
           roleName={getRoleName('empath', language)}
           playerName={player.name}

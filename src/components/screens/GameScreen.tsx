@@ -691,6 +691,7 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
           <setupRole.SetupAction
             player={setupPlayer}
             state={state}
+            scriptId={game.scriptId}
             onComplete={handleSetupActionComplete}
           />
         )
@@ -857,6 +858,7 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
         return (
           <PipelineComponent
             state={state}
+            scriptId={game.scriptId}
             intent={pipelineUI.intent}
             onComplete={pipelineUI.onResult}
           />

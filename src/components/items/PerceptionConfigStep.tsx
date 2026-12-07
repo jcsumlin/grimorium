@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { GameState, PlayerState } from '../../lib/types'
-import { getRole, getAllRoles } from '../../lib/roles'
+import { getRole, getScriptRoles } from '../../lib/roles'
 import { getEffect, resolveCanRegisterAs } from '../../lib/effects'
 import {
   useI18n,
@@ -21,6 +21,8 @@ type Props = {
   context: PerceptionContext
   /** Current game state (for display purposes). */
   state: GameState
+  /** The game's script; role overrides only offer characters on it. */
+  scriptId?: string
   /** Role icon for the layout header. */
   roleIcon: string
   /** Role name for the layout header. */
@@ -45,6 +47,7 @@ export function PerceptionConfigStep({
   ambiguousPlayers,
   context,
   state,
+  scriptId,
   roleIcon,
   roleName,
   playerName,
@@ -160,7 +163,7 @@ export function PerceptionConfigStep({
             ? (resolveCanRegisterAs(misregisterEffect, effectDef)?.alignments ?? [])
             : []
 
-          const validRolesForOverride = getAllRoles().filter(r => {
+          const validRolesForOverride = getScriptRoles(scriptId).filter(r => {
             if (allowedTeams.includes(r.team)) return true
             if (allowedAlignments.includes('evil') && (r.team === 'minion' || r.team === 'demon')) return true
             if (allowedAlignments.includes('good') && (r.team === 'townsfolk' || r.team === 'outsider')) return true

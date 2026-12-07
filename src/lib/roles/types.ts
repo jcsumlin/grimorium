@@ -98,6 +98,8 @@ export type NightStepDefinition = {
 export type SetupActionProps = {
   player: PlayerState
   state: GameState
+  /** The game's script, so pickers only offer characters on it. */
+  scriptId?: string
   onComplete: (result: SetupActionResult) => void
 }
 

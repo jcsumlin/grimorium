@@ -305,6 +305,7 @@ const definition: RoleDefinition = {
           roleName={getRoleName('undertaker', language)}
           playerName={player.name}
           state={state}
+          scriptId={game.scriptId}
           onComplete={handleMalfunctionComplete}
         />
       )
@@ -317,6 +318,7 @@ const definition: RoleDefinition = {
           ambiguousPlayers={ambiguousPlayers}
           context='role'
           state={state}
+          scriptId={game.scriptId}
           roleIcon='shovel'
           roleName={getRoleName('undertaker', language)}
           playerName={player.name}
