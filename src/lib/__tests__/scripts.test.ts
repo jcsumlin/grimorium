@@ -6,10 +6,10 @@ import {
   SCRIPTS,
 } from '../scripts'
 
-describe('official base-game setup limits', () => {
-  it('supports the official 5–15 player range without Travellers', () => {
+describe('game setup', () => {
+  it('allows rosters of 5–20 players', () => {
     expect(MIN_BASE_PLAYERS).toBe(5)
-    expect(MAX_BASE_PLAYERS).toBe(15)
+    expect(MAX_BASE_PLAYERS).toBe(20)
   })
 
   it('contains exactly the 22 official Trouble Brewing characters', () => {
