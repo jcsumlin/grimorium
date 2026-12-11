@@ -154,10 +154,10 @@ export function PlayerEntry({ onNext, onBack }: Props) {
     prevLengthRef.current = players.length
   }, [players.length])
 
-  const maxPlayersReached = players.length >= MAX_BASE_PLAYERS
+  const maxRowsReached = players.length >= MAX_BASE_PLAYERS
 
   const addPlayer = () => {
-    if (maxPlayersReached) return
+    if (maxRowsReached) return
     setPlayers([...players, makePlayerItem('')])
   }
 
@@ -259,7 +259,7 @@ export function PlayerEntry({ onNext, onBack }: Props) {
         </div>
 
         {/* Add Player Button */}
-        {!maxPlayersReached && (
+        {!maxRowsReached && (
           <button
             onClick={addPlayer}
             className='w-full py-3 border border-dashed border-parchment-500/30 text-parchment-400 rounded-lg hover:border-parchment-400/50 hover:text-parchment-300 transition-colors flex items-center justify-center gap-2'
@@ -275,7 +275,7 @@ export function PlayerEntry({ onNext, onBack }: Props) {
           </p>
         )}
 
-        {!!maxPlayersReached && (
+        {validCount >= MAX_BASE_PLAYERS && (
           <p className='text-center text-mystic-gold/60 text-sm mt-4'>
             {t.newGame.maxPlayersWarning}
           </p>

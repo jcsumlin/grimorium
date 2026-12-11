@@ -6,7 +6,7 @@ export type { ScriptId, ScriptDefinition, RoleDistribution } from './types'
 export type { GeneratorPreset, GeneratedPool } from './types'
 
 export const MIN_BASE_PLAYERS = 5
-export const MAX_BASE_PLAYERS = 15
+export const MAX_BASE_PLAYERS = 20
 
 /** Minions and the Demon do not learn each other in a 5- or 6-player game. */
 export function receivesEvilStartingInfo(playerCount: number): boolean {
